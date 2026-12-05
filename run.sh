@@ -19,6 +19,7 @@ FEATURE_CATEGORIES=()
 FEATURE_DESCS=()
 FEATURE_DEFAULTS=()
 SELECTED_IDS=()
+WELCOME_SHOWN=0
 SORTED_CATEGORIES=()
 
 report_errors=()
@@ -201,6 +202,14 @@ category_totals() {
     printf '%s|%s' "$selected" "$total"
 }
 
+confirm_cancel() {
+    local msg="${1:-Wirklich abbrechen?}"
+
+    whiptail --title "$TITLE" --backtitle "$BACKTITLE" \
+        --defaultno --yes-button "Ja, abbrechen" --no-button "Zurück" \
+        --yesno "$msg" 8 55
+}
+
 edit_category_selection() {
     local category="$1"
     local checklist_args=()
@@ -240,6 +249,7 @@ edit_category_selection() {
     [ "$menu_height" -gt 24 ] && menu_height=24
 
     selection=$(whiptail --title "$TITLE" --backtitle "$BACKTITLE" \
+        --ok-button "Übernehmen" --cancel-button "Verwerfen" \
         --notags --checklist "Kategorie: $category" "$menu_height" 90 "$list_height" \
         "${checklist_args[@]}" \
         3>&1 1>&2 2>&3)
@@ -277,13 +287,16 @@ run_selection_hub() {
 
     build_sorted_categories
 
-    local welcome_msg="Kategorie-Menü: Wähle eine Kategorie zum Bearbeiten.\n\nWenn alles passt, wähle CONTINUE."
+    local welcome_msg="Kategorie-Menü: Wähle eine Kategorie zum Bearbeiten.\n\nWenn alles passt, wähle WEITER."
     if [ "$MODE" = "dry-run" ]; then
         welcome_msg="$welcome_msg\nModus: $MODE"
     fi
 
-    whiptail --title "$TITLE" --backtitle "$BACKTITLE" \
-        --msgbox "$welcome_msg" 12 70
+    if [ "$WELCOME_SHOWN" -eq 0 ]; then
+        whiptail --title "$TITLE" --backtitle "$BACKTITLE" \
+            --msgbox "$welcome_msg" 12 70
+        WELCOME_SHOWN=1
+    fi
 
     local menu_args=()
     local selection
@@ -304,7 +317,7 @@ run_selection_hub() {
             menu_args+=("$i" "$category ($selected/$total ausgewählt)")
         done
 
-        menu_args+=("CONTINUE" "Auswahl bestätigen und fortfahren")
+        menu_args+=("WEITER" "Auswahl bestätigen und fortfahren")
 
         selection=$(whiptail --title "$TITLE" --backtitle "$BACKTITLE" \
             --menu "Kategorien" 20 85 10 \
@@ -312,11 +325,14 @@ run_selection_hub() {
             3>&1 1>&2 2>&3)
 
         if [ $? -ne 0 ]; then
-            echo "Abgebrochen."
-            exit 1
+            if confirm_cancel; then
+                echo "Abgebrochen."
+                exit 1
+            fi
+            continue
         fi
 
-        if [ "$selection" = "CONTINUE" ]; then
+        if [ "$selection" = "WEITER" ]; then
             break
         fi
 
@@ -365,24 +381,32 @@ confirm_selection() {
         menu_prompt="$menu_prompt\n\nAktion wählen:"
 
         action=$(whiptail --title "$TITLE" --backtitle "$BACKTITLE" \
-            --menu "$menu_prompt" 16 80 2 \
-            "CONFIRM" "Auswahl bestätigen und installieren" \
+            --menu "$menu_prompt" 16 80 3 \
+            "INSTALLIEREN" "Auswahl bestätigen und installieren" \
             "DETAILS" "Details anzeigen" \
+            "ZURÜCK" "Zurück zur Kategorie-Auswahl" \
             3>&1 1>&2 2>&3)
 
         if [ $? -ne 0 ]; then
-            rm -f "$preview_file"
-            echo "Abgebrochen."
-            exit 1
+            if confirm_cancel; then
+                rm -f "$preview_file"
+                echo "Abgebrochen."
+                exit 1
+            fi
+            continue
         fi
 
         case "$action" in
-            CONFIRM)
+            INSTALLIEREN)
                 break
                 ;;
             DETAILS)
                 whiptail --title "$TITLE" --backtitle "$BACKTITLE" \
                     --scrolltext --textbox "$preview_file" 24 100
+                ;;
+            ZURÜCK)
+                rm -f "$preview_file"
+                return 1
                 ;;
         esac
     done
@@ -506,8 +530,12 @@ run_selected_features() {
 main() {
     parse_args "$@"
     load_features
-    run_selection_hub
-    confirm_selection
+    while true; do
+        run_selection_hub
+        if confirm_selection; then
+            break
+        fi
+    done
     run_selected_features
 }
 
