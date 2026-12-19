@@ -2,7 +2,7 @@ FEATURE_ID="settings_applets_menu_disable-symbolic-category-icons"
 FEATURE_NAME="Applets"
 FEATURE_CATEGORY="Settings"
 FEATURE_DESC="Menu - Disable symbolic icons for categories"
-FEATURE_DEFAULT="false"
+FEATURE_DEFAULT="true"
 
 run_feature() {
     CONFIG_DIR="${HOME}/.config/cinnamon/spices/menu@cinnamon.org/"
