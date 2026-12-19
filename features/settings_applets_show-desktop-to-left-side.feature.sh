@@ -6,7 +6,7 @@ FEATURE_DEFAULT="true"
 
 run_feature() {
     local applet_name="cornerbar@cinnamon.org"
-    local applet_position=1
+    local applet_position=0
     local applet_zone=left
 
     local feature_dir
