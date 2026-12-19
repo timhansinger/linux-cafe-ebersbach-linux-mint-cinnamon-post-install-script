@@ -7,6 +7,8 @@ ZONE="right"
 POSITION="-1"
 ITEM=""
 DRY_RUN=0
+MOVE=0
+LAST_ACTION=""
 SAMPLE=0
 SELF_TEST=0
 RAW_INPUT=""
@@ -26,6 +28,8 @@ Options:
   --zone NAME              left|center|right (default: right)
   --position N             Absolute (>=0) or relative (<0), default: -1
                            -1 means "last entry"
+  --move                   If the item already exists, move it to the given
+                           panel/zone/position instead of leaving it as is
   --key PATH               dconf key (default: /org/cinnamon/enabled-applets)
   --input STRING           Use this list string instead of dconf read
   --sample                 Use built-in sample data (implies --dry-run)
@@ -36,6 +40,7 @@ Options:
 Examples:
   ./insert_menu_item.sh --item mytrash@cinnamon.org --zone right --position 0 --dry-run --sample
   ./insert_menu_item.sh --item mytrash@cinnamon.org --zone right --position -1
+  ./insert_menu_item.sh --item cornerbar@cinnamon.org --zone left --position 0 --move --sample
 EOF
 }
 
@@ -90,6 +95,30 @@ build_entries_to_list() {
   printf '[%s]' "$out"
 }
 
+# Prints the entry indices of one panel zone, ordered by position
+# (ties keep list order). Reads the e_panels/e_zones/e_poss arrays of the
+# caller. An index given as $3 is left out.
+zone_order() {
+  local panel="$1"
+  local zone="$2"
+  local exclude="${3:--1}"
+  local lines=""
+  local i
+  for i in "${!e_panels[@]}"; do
+    if (( i == exclude )); then
+      continue
+    fi
+    if [[ "${e_panels[$i]}" == "$panel" && "${e_zones[$i]}" == "$zone" ]]; then
+      lines+="${e_poss[$i]}:$i"$'\n'
+    fi
+  done
+  if [[ -n "$lines" ]]; then
+    printf '%s' "$lines" | sort -t: -k1,1n -k2,2n | cut -d: -f2
+  fi
+}
+
+# Sets LAST_ACTION to "inserted" or "moved" on success.
+# Returns 0 on change, 1 on error, 2 if nothing changed.
 insert_menu_item() {
   local raw_list="$1"
   local panel="$2"
@@ -97,15 +126,18 @@ insert_menu_item() {
   local pos_spec="$4"
   local item_name="$5"
   local -n result_ref="$6"
+  local move="${7:-0}"
+
+  LAST_ACTION=""
 
   local -a entries=()
   parse_list_to_entries "$raw_list" entries
+  local original
+  original="$(build_entries_to_list entries)"
 
   local max_nr=-1
-  local existing=0
-
-  local -a group_indices=()
-  local -a group_positions=()
+  local existing_idx=-1
+  local -a e_panels=() e_zones=() e_poss=() e_names=() e_nrs=()
 
   local i
   for i in "${!entries[@]}"; do
@@ -117,27 +149,28 @@ insert_menu_item() {
       echo "Error: invalid entry format: $e" >&2
       return 1
     fi
+    if ! [[ "$e_pos" =~ ^-?[0-9]+$ ]]; then
+      echo "Error: invalid position in entry: $e" >&2
+      return 1
+    fi
 
     if [[ "$e_name" == "$item_name" ]]; then
-      existing=1
+      existing_idx=$i
     fi
 
     if [[ "$e_nr" =~ ^[0-9]+$ ]] && (( e_nr > max_nr )); then
       max_nr=$e_nr
     fi
 
-    if [[ "$e_panel" == "$panel" && "$e_zone" == "$zone" ]]; then
-      if ! [[ "$e_pos" =~ ^-?[0-9]+$ ]]; then
-        echo "Error: invalid position in entry: $e" >&2
-        return 1
-      fi
-      group_indices+=("$i")
-      group_positions+=("$e_pos")
-    fi
+    e_panels[$i]="$e_panel"
+    e_zones[$i]="$e_zone"
+    e_poss[$i]="$e_pos"
+    e_names[$i]="$e_name"
+    e_nrs[$i]="$e_nr"
   done
 
-  if (( existing == 1 )); then
-    result_ref="$(build_entries_to_list entries)"
+  if (( existing_idx >= 0 && move == 0 )); then
+    result_ref="$original"
     return 2
   fi
 
@@ -146,51 +179,61 @@ insert_menu_item() {
     return 1
   fi
 
-  local -a sorted_pairs=()
-  if ((${#group_indices[@]} > 0)); then
-    local lines=""
-    local k
-    for k in "${!group_indices[@]}"; do
-      lines+="${group_positions[$k]}:${group_indices[$k]}"$'\n'
+  local -a order=()
+  local k
+
+  # Moving: take the item out of its current zone and close the gap.
+  if (( existing_idx >= 0 )); then
+    mapfile -t order < <(zone_order "${e_panels[$existing_idx]}" "${e_zones[$existing_idx]}" "$existing_idx")
+    for k in "${!order[@]}"; do
+      e_poss[${order[$k]}]=$k
     done
-    mapfile -t sorted_pairs < <(printf '%s' "$lines" | sort -t: -k1,1n)
   fi
 
-  local n="${#sorted_pairs[@]}"
+  mapfile -t order < <(zone_order "$panel" "$zone" "$existing_idx")
+  local n="${#order[@]}"
   local insert_pos
 
   if (( pos_spec >= 0 )); then
     insert_pos="$pos_spec"
-    if (( insert_pos > n )); then
-      insert_pos="$n"
-    fi
   else
     insert_pos=$(( n + pos_spec + 1 ))
-    if (( insert_pos < 0 )); then
-      insert_pos=0
-    fi
-    if (( insert_pos > n )); then
-      insert_pos="$n"
-    fi
+  fi
+  if (( insert_pos < 0 )); then
+    insert_pos=0
+  fi
+  if (( insert_pos > n )); then
+    insert_pos="$n"
   fi
 
-  local idx
-  local k
-  for ((k=insert_pos; k<n; k++)); do
-    idx="${sorted_pairs[$k]#*:}"
+  local item_idx
+  if (( existing_idx >= 0 )); then
+    item_idx=$existing_idx
+    LAST_ACTION="moved"
+  else
+    item_idx=${#e_panels[@]}
+    e_names[$item_idx]="$item_name"
+    e_nrs[$item_idx]=$((max_nr + 1))
+    LAST_ACTION="inserted"
+  fi
+  e_panels[$item_idx]="$panel"
+  e_zones[$item_idx]="$zone"
 
-    local e="${entries[$idx]}"
-    local e_panel e_zone e_pos e_name e_nr
-    IFS=':' read -r e_panel e_zone e_pos e_name e_nr <<< "$e"
-
-    entries[$idx]="$e_panel:$e_zone:$((e_pos + 1)):$e_name:$e_nr"
+  order=("${order[@]:0:insert_pos}" "$item_idx" "${order[@]:insert_pos}")
+  for k in "${!order[@]}"; do
+    e_poss[${order[$k]}]=$k
   done
 
-  local new_nr=$((max_nr + 1))
-  local new_entry="$panel:$zone:$insert_pos:$item_name:$new_nr"
-  entries+=("$new_entry")
+  local -a updated=()
+  for i in "${!e_panels[@]}"; do
+    updated+=("${e_panels[$i]}:${e_zones[$i]}:${e_poss[$i]}:${e_names[$i]}:${e_nrs[$i]}")
+  done
 
-  result_ref="$(build_entries_to_list entries)"
+  result_ref="$(build_entries_to_list updated)"
+  if [[ "$result_ref" == "$original" ]]; then
+    LAST_ACTION=""
+    return 2
+  fi
   return 0
 }
 
@@ -377,7 +420,61 @@ run_self_tests() {
     return 0
   }
 
+  test_move_to_other_zone() {
+    local out=""
+    insert_menu_item "$SAMPLE_DATA" "panel1" "left" "0" "cornerbar@cinnamon.org" out 1
+
+    assert_has_entry "$out" "panel1:left:0:cornerbar@cinnamon.org:14" "moved item at left 0 keeps its number" || return 1
+    assert_has_entry "$out" "panel1:left:1:menu@cinnamon.org:0" "menu shifted to 1" || return 1
+    assert_has_entry "$out" "panel1:left:3:grouped-window-list@cinnamon.org:2" "window list shifted to 3" || return 1
+    assert_zone_consecutive "$out" "panel1" "left" "4" "left zone consecutive after move" || return 1
+    assert_zone_consecutive "$out" "panel1" "right" "12" "right zone closes gap after move" || return 1
+    assert_eq "$LAST_ACTION" "moved" "action is moved" || return 1
+    return 0
+  }
+
+  test_move_within_zone() {
+    local out=""
+    insert_menu_item "$SAMPLE_DATA" "panel1" "right" "-1" "trash@cinnamon.org" out 1
+
+    assert_has_entry "$out" "panel1:right:12:trash@cinnamon.org:15" "trash moved to last" || return 1
+    assert_has_entry "$out" "panel1:right:0:systray@cinnamon.org:3" "systray moved up to 0" || return 1
+    assert_has_entry "$out" "panel1:right:11:cornerbar@cinnamon.org:14" "cornerbar moved up to 11" || return 1
+    assert_zone_consecutive "$out" "panel1" "right" "13" "right zone consecutive after inner move" || return 1
+    return 0
+  }
+
+  test_move_already_in_place() {
+    local out=""
+    local rc
+    set +e
+    insert_menu_item "$SAMPLE_DATA" "panel1" "right" "0" "trash@cinnamon.org" out 1
+    rc=$?
+    set -e
+
+    assert_eq "$rc" "2" "move to current position returns code 2" || return 1
+    assert_eq "$out" "$SAMPLE_DATA" "move to current position keeps list unchanged" || return 1
+    return 0
+  }
+
+  test_gapped_zone_renumbered() {
+    local custom="['panel1:left:1:menu@cinnamon.org:0', 'panel1:left:2:separator@cinnamon.org:1', 'panel1:left:3:grouped-window-list@cinnamon.org:2', 'panel1:right:0:systray@cinnamon.org:3', 'panel1:right:13:cornerbar@cinnamon.org:14', 'panel1:right:2:trash@cinnamon.org:15']"
+    local out=""
+    insert_menu_item "$custom" "panel1" "left" "1" "cornerbar@cinnamon.org" out 1
+
+    assert_has_entry "$out" "panel1:left:0:menu@cinnamon.org:0" "gapped zone: menu at 0" || return 1
+    assert_has_entry "$out" "panel1:left:1:cornerbar@cinnamon.org:14" "gapped zone: cornerbar at 1" || return 1
+    assert_has_entry "$out" "panel1:left:2:separator@cinnamon.org:1" "gapped zone: separator at 2" || return 1
+    assert_has_entry "$out" "panel1:left:3:grouped-window-list@cinnamon.org:2" "gapped zone: window list at 3" || return 1
+    assert_has_entry "$out" "panel1:right:1:trash@cinnamon.org:15" "gapped source zone renumbered" || return 1
+    return 0
+  }
+
   run_test "duplicate no-op" test_duplicate_noop
+  run_test "move to other zone" test_move_to_other_zone
+  run_test "move within zone" test_move_within_zone
+  run_test "move already in place" test_move_already_in_place
+  run_test "gapped zone renumbered" test_gapped_zone_renumbered
   run_test "absolute position 0" test_absolute_zero_insert
   run_test "absolute high clamped" test_absolute_too_high_clamped
   run_test "relative -1 is last" test_relative_last_minus_one
@@ -433,6 +530,10 @@ while (($#)); do
       DRY_RUN=1
       shift
       ;;
+    --move)
+      MOVE=1
+      shift
+      ;;
     -h|--help)
       usage
       exit 0
@@ -475,12 +576,16 @@ else
 fi
 
 UPDATED=""
-if insert_menu_item "$RAW_CURRENT" "$PANEL" "$ZONE" "$POSITION" "$ITEM" UPDATED; then
+if insert_menu_item "$RAW_CURRENT" "$PANEL" "$ZONE" "$POSITION" "$ITEM" UPDATED "$MOVE"; then
   :
 else
   rc=$?
   if (( rc == 2 )); then
-    echo "Item already exists: $ITEM"
+    if (( MOVE == 1 )); then
+      echo "Item already at requested position: $ITEM"
+    else
+      echo "Item already exists: $ITEM (use --move to reposition)"
+    fi
     echo "No changes made."
     exit 0
   fi
@@ -495,4 +600,8 @@ if (( DRY_RUN == 1 )); then
 fi
 
 dconf write "$DCONF_KEY" "$UPDATED"
-echo "Inserted $ITEM into $PANEL/$ZONE at position $POSITION"
+if [[ "$LAST_ACTION" == "moved" ]]; then
+  echo "Moved $ITEM to $PANEL/$ZONE at position $POSITION"
+else
+  echo "Inserted $ITEM into $PANEL/$ZONE at position $POSITION"
+fi

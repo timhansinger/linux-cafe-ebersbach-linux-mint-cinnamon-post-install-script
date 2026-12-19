@@ -13,5 +13,5 @@ run_feature() {
     local insert_helper
     feature_dir=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
     insert_helper="$feature_dir/insert_menu_item.helper.sh"
-    bash "$insert_helper" --item $applet_name --zone $applet_zone --position $applet_position
+    bash "$insert_helper" --item $applet_name --zone $applet_zone --position $applet_position --move
 }
