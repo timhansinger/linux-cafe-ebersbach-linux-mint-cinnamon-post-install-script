@@ -5,6 +5,6 @@ FEATURE_DESC="Increase draggable border width"
 FEATURE_DEFAULT="true"
 
 run_feature() {
-    local border_width=24
+    local border_width=13
     dconf write /org/cinnamon/muffin/draggable-border-width $border_width
 }
