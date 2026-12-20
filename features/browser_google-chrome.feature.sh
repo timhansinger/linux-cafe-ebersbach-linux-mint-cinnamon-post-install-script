@@ -1,7 +1,7 @@
 FEATURE_ID="browser_google-chrome"
 FEATURE_NAME="Google Chrome"
 FEATURE_CATEGORY="Browser"
-FEATURE_DESC="Install Google Chrome via official .deb (adds Google apt repo for updates)"
+FEATURE_DESC="Install Google Chrome via official .deb"
 FEATURE_DEFAULT="false"
 
 run_feature() {
