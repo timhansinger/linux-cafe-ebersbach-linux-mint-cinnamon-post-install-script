@@ -3,6 +3,10 @@ FEATURE_NAME="Nemo"
 FEATURE_CATEGORY="Settings"
 FEATURE_DESC="Show New Folder icon in Toolbar"
 FEATURE_DEFAULT="true"
+FEATURE_DOC_EN="Shows a 'New folder' button in the file manager's toolbar, so creating folders works with a single click."
+FEATURE_DOC_DE="Zeigt in der Werkzeugleiste der Dateiverwaltung einen Knopf „Neuer Ordner“, sodass Ordner mit einem Klick angelegt werden können."
+FEATURE_GUI_EN="Files (Nemo) → Edit → Preferences → Toolbar → Visible Buttons → New folder"
+FEATURE_GUI_DE="Dateien (Nemo) → Bearbeiten → Einstellungen → Werkzeugleiste → Sichtbare Knöpfe → Neuer Ordner"
 
 run_feature() {
     dconf write /org/nemo/preferences/show-new-folder-icon-toolbar true

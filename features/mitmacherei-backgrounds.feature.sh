@@ -3,6 +3,10 @@ FEATURE_NAME="mitmacherei Backgrounds"
 FEATURE_CATEGORY="Wallpaper"
 FEATURE_DESC="Install mitmacherei Backgrounds"
 FEATURE_DEFAULT="true"
+FEATURE_DOC_EN="Copies the mitmacherei wallpapers to /usr/share/backgrounds/mitmacherei, registers them as a wallpaper collection and sets mitmacherei11.jpg as the current desktop background."
+FEATURE_DOC_DE="Kopiert die mitmacherei-Hintergrundbilder nach /usr/share/backgrounds/mitmacherei, meldet sie als Hintergrundbild-Sammlung an und setzt mitmacherei11.jpg als aktuellen Schreibtischhintergrund."
+FEATURE_GUI_EN="System Settings → Backgrounds → mitmacherei"
+FEATURE_GUI_DE="Systemeinstellungen → Hintergrundbilder → mitmacherei"
 
 run_feature() {
     local feature_dir

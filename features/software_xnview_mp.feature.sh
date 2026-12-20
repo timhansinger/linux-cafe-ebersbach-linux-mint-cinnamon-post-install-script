@@ -3,6 +3,8 @@ FEATURE_NAME="XnView MP"
 FEATURE_CATEGORY="Software"
 FEATURE_DESC="Install XnView MP via flatpak"
 FEATURE_DEFAULT="true"
+FEATURE_DOC_EN="Installs XnView MP from Flathub, an image viewer and organizer that can also convert and batch-edit images (free for private use)."
+FEATURE_DOC_DE="Installiert XnView MP von Flathub, ein Bildbetrachter und -verwaltungsprogramm, das Bilder auch umwandeln und stapelweise bearbeiten kann (für private Nutzung kostenlos)."
 
 run_feature() {
     local remote="flathub"

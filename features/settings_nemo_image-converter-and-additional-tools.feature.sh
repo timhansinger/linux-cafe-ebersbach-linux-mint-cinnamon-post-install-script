@@ -3,6 +3,10 @@ FEATURE_NAME="Nemo"
 FEATURE_CATEGORY="Settings"
 FEATURE_DESC="Install and activate Nemo Image Converter and additional tools"
 FEATURE_DEFAULT="true"
+FEATURE_DOC_EN="Installs file manager extras for images: nemo-image-converter (right-click on images → resize or rotate) and the 'Convert Image Format' Nemo action from Cinnamon Spices (convert images between formats like JPG, PNG, WebP, HEIC, PDF) with its helper programs. Both are enabled in Nemo afterwards. Optionally (off by default, NEMO_INSTALL_SIMPLYCONVERTFILE) SimplyConvertFile can be installed as well."
+FEATURE_DOC_DE="Installiert Bild-Zusatzfunktionen für die Dateiverwaltung: nemo-image-converter (Rechtsklick auf Bilder → Größe ändern oder drehen) und die Nemo-Aktion „Convert Image Format“ von Cinnamon Spices (Bilder zwischen Formaten wie JPG, PNG, WebP, HEIC, PDF umwandeln) samt Hilfsprogrammen. Beides wird anschließend in Nemo aktiviert. Optional (standardmäßig aus, NEMO_INSTALL_SIMPLYCONVERTFILE) kann zusätzlich SimplyConvertFile installiert werden."
+FEATURE_GUI_EN="Files (Nemo) → Edit → Plugins (enable/disable extensions and actions)"
+FEATURE_GUI_DE="Dateien (Nemo) → Bearbeiten → Plugins (Erweiterungen und Aktionen ein-/ausschalten)"
 
 # Set to "false" to skip SimplyConvertFile (third-party apt repo, app,
 # its dependencies and the Nemo action)

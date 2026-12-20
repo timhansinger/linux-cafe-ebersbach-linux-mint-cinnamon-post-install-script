@@ -3,6 +3,10 @@ FEATURE_NAME="Update Manager"
 FEATURE_CATEGORY="Settings"
 FEATURE_DESC="Only show notifications for security and kernel updates"
 FEATURE_DEFAULT="true"
+FEATURE_DOC_EN="The Update Manager only shows a notification for important security and kernel updates, not for every normal update."
+FEATURE_DOC_DE="Die Aktualisierungsverwaltung zeigt nur bei wichtigen Sicherheits- und Kernel-Aktualisierungen eine Benachrichtigung an, nicht bei jeder normalen Aktualisierung."
+FEATURE_GUI_EN="Update Manager → Edit → Preferences → Options → Notifications → Only show notifications for security and kernel updates"
+FEATURE_GUI_DE="Aktualisierungsverwaltung → Bearbeiten → Einstellungen → Optionen → Benachrichtigungen → Nur Benachrichtigungen für Sicherheits- und Kernel-Aktualisierungen anzeigen"
 
 run_feature() {
     dconf write /com/linuxmint/updates/tracker-security-only true

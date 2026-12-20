@@ -3,6 +3,10 @@ FEATURE_NAME="Applets"
 FEATURE_CATEGORY="Settings"
 FEATURE_DESC="Menu - Set maximum sidebar width to 500"
 FEATURE_DEFAULT="true"
+FEATURE_DOC_EN="Sets the maximum width of the start menu sidebar to 500 pixels, so long entries are not cut off."
+FEATURE_DOC_DE="Setzt die maximale Breite der Seitenleiste im Startmenü auf 500 Pixel, damit lange Einträge nicht abgeschnitten werden."
+FEATURE_GUI_EN="Right-click the Menu in the panel → Configure… → Appearance → Options → Maximum sidebar width (px)"
+FEATURE_GUI_DE="Rechtsklick auf das Menü in der Leiste → Einrichten… → Erscheinungsbild → Optionen → Maximale Seitenleistenbreite (px)"
 
 run_feature() {
     CONFIG_DIR="${HOME}/.config/cinnamon/spices/menu@cinnamon.org/"

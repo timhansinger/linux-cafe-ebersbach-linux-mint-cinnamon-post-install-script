@@ -3,6 +3,8 @@ FEATURE_NAME="Google Chrome"
 FEATURE_CATEGORY="Browser"
 FEATURE_DESC="Install Google Chrome via official .deb"
 FEATURE_DEFAULT="false"
+FEATURE_DOC_EN="Downloads the official Google Chrome .deb package from google.com and installs it. This also registers Google's package repository, so Chrome receives updates through the Update Manager."
+FEATURE_DOC_DE="Lädt das offizielle .deb-Paket von Google Chrome von google.com herunter und installiert es. Dabei wird auch die Paketquelle von Google eingetragen, sodass Chrome über die Aktualisierungsverwaltung Updates erhält."
 
 run_feature() {
     # google-chrome-stable is not in the Ubuntu/Mint repos. Installing Google's

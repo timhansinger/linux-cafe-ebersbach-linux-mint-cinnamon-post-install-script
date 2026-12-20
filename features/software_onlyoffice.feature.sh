@@ -3,6 +3,8 @@ FEATURE_NAME="OnlyOffice"
 FEATURE_CATEGORY="Software"
 FEATURE_DESC="Install OnlyOffice package via flatpak"
 FEATURE_DEFAULT="false"
+FEATURE_DOC_EN="Installs ONLYOFFICE Desktop Editors from Flathub, an office suite whose look and file compatibility are close to Microsoft Office."
+FEATURE_DOC_DE="Installiert ONLYOFFICE Desktop Editors von Flathub, ein Büroprogramm, das in Aussehen und Dateikompatibilität Microsoft Office sehr nahe kommt."
 
 run_feature() {
     local remote="flathub"

@@ -3,6 +3,10 @@ FEATURE_NAME="Applets"
 FEATURE_CATEGORY="Settings"
 FEATURE_DESC="Calendar - Use custom format"
 FEATURE_DEFAULT="true"
+FEATURE_DOC_EN="Changes the clock in the panel to show the weekday and date together with the time, using the format %a, %b %e, %H:%M (e.g. 'Mon, Jan 1, 10:00'; names follow the system language)."
+FEATURE_DOC_DE="Ändert die Uhr in der Leiste so, dass neben der Uhrzeit auch Wochentag und Datum angezeigt werden, im Format %a, %b %e, %H:%M (z. B. „Mo, Jan 1, 10:00“; die Namen richten sich nach der Systemsprache)."
+FEATURE_GUI_EN="Right-click the clock in the panel → Configure… → Display → Use a custom date format / Date format"
+FEATURE_GUI_DE="Rechtsklick auf die Uhr in der Leiste → Einrichten… → Bildschirm → Ein eigenes Datumsformat verwenden / Datumsformat"
 
 run_feature() {
     CONFIG_DIR="${HOME}/.config/cinnamon/spices/calendar@cinnamon.org/"

@@ -3,6 +3,10 @@ FEATURE_NAME="Applets"
 FEATURE_CATEGORY="Settings"
 FEATURE_DESC="Enable trash icon"
 FEATURE_DEFAULT="true"
+FEATURE_DOC_EN="Adds the Trash applet to the right side of the panel. It shows whether the trash contains files, opens the trash with a click and can empty it via right-click."
+FEATURE_DOC_DE="Fügt das Papierkorb-Applet auf der rechten Seite der Leiste hinzu. Es zeigt an, ob sich Dateien im Papierkorb befinden, öffnet ihn per Klick und kann ihn per Rechtsklick leeren."
+FEATURE_GUI_EN="System Settings → Applets → Trash → + (Add to panel)"
+FEATURE_GUI_DE="Systemeinstellungen → Applets → Papierkorb → + (Zur Leiste hinzufügen)"
 
 run_feature() {
     local applet_name="trash@cinnamon.org"

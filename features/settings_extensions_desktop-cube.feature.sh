@@ -3,6 +3,10 @@ FEATURE_NAME="Extensions"
 FEATURE_CATEGORY="Settings"
 FEATURE_DESC="Install Desktop Cube extension (DesktopCube@yare)"
 FEATURE_DEFAULT="false"
+FEATURE_DOC_EN="Downloads the 'Desktop Cube' extension (DesktopCube@yare) from Cinnamon Spices and enables it. Switching workspaces is then shown as a rotating 3D cube."
+FEATURE_DOC_DE="Lädt die Erweiterung „Desktop Cube“ (DesktopCube@yare) von Cinnamon Spices herunter und aktiviert sie. Der Wechsel zwischen Arbeitsflächen wird dann als drehender 3D-Würfel dargestellt."
+FEATURE_GUI_EN="System Settings → Extensions → Download → Desktop Cube → install, then +"
+FEATURE_GUI_DE="Systemeinstellungen → Erweiterungen → Herunterladen → Desktop Cube → installieren, dann +"
 
 run_feature() {
     local extensions_dir="$HOME/.local/share/cinnamon/extensions"
