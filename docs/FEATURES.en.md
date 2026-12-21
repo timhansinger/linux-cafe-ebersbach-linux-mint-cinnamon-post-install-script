@@ -287,10 +287,7 @@ run_feature() {
 | [Applets](#settings_applets_calendar_use-custom-format) | Calendar - Use custom format | ✅ Yes |
 | [Applets](#settings_applets_enable-trash) | Enable trash icon | ✅ Yes |
 | [Applets](#settings_applets_menu_disable-symbolic-category-icons) | Menu - Disable symbolic icons for categories | ✅ Yes |
-| [Applets](#settings_applets_menu_hide-desktop) | Menu - Hide Desktop | ✅ Yes |
-| [Applets](#settings_applets_menu_hide-favorites) | Menu - Hide Favorites | ✅ Yes |
-| [Applets](#settings_applets_menu_hide-home) | Menu - Hide Home | ✅ Yes |
-| [Applets](#settings_applets_menu_hide-recents) | Menu - Hide Recents | ✅ Yes |
+| [Applets](#settings_applets_menu_hide-desktop-favorites-home-recents) | Menu - Hide Desktop, Favorites, Home and Recents | ✅ Yes |
 | [Applets](#settings_applets_menu_set-sidebar-max-width-to-500) | Menu - Set maximum sidebar width to 500 | ✅ Yes |
 | [Applets](#settings_applets_printers_show-printer-icon-when-printing) | Printers - Show printer icon when printing | ✅ Yes |
 | [Applets](#settings_applets_show-desktop-to-left-side) | Move the 'Show Desktop' applet to the left side | ✅ Yes |
@@ -462,17 +459,17 @@ run_feature() {
 
 </details>
 
-<a id="settings_applets_menu_hide-desktop"></a>
+<a id="settings_applets_menu_hide-desktop-favorites-home-recents"></a>
 
-### Applets – Menu - Hide Desktop
+### Applets – Menu - Hide Desktop, Favorites, Home and Recents
 
 - **Preselected:** ✅ Yes
-- **In the GUI:** Right-click the Menu in the panel → Configure… → Content → Places → Desktop (off)
-- **File:** [`settings_applets_menu_hide-desktop.feature.sh`](../features/settings_applets_menu_hide-desktop.feature.sh)
+- **In the GUI:** Right-click the Menu in the panel → Configure… → Content → Content: Favorites, Recents (off); Places: Desktop, Home (off)
+- **File:** [`settings_applets_menu_hide-desktop-favorites-home-recents.feature.sh`](../features/settings_applets_menu_hide-desktop-favorites-home-recents.feature.sh)
 
-**What it does:** Removes the 'Desktop' entry from the places in the start menu sidebar to keep the menu simple.
+**What it does:** Removes the 'Favorites' and 'Recents' (recently opened files) categories and the 'Desktop' and 'Home' (home folder) entries from the places in the start menu sidebar to keep the menu simple.
 
-![Right-click the Menu in the panel → Configure… → Content → Places → Desktop (off)](screenshots/en/settings_applets_menu_hide-desktop.png)
+![Right-click the Menu in the panel → Configure… → Content → Content: Favorites, Recents (off); Places: Desktop, Home (off)](screenshots/en/settings_applets_menu_hide-desktop-favorites-home-recents.png)
 
 <details>
 <summary>Executed commands</summary>
@@ -481,82 +478,7 @@ run_feature() {
 run_feature() {
     CONFIG_DIR="${HOME}/.config/cinnamon/spices/menu@cinnamon.org/"
     JSON=$(find "${CONFIG_DIR}" -maxdepth 1 -name "*.json" -type f | head -n1)
-    jq '."show-desktop".value=false' $JSON | sponge "$JSON"
-}
-```
-
-</details>
-
-<a id="settings_applets_menu_hide-favorites"></a>
-
-### Applets – Menu - Hide Favorites
-
-- **Preselected:** ✅ Yes
-- **In the GUI:** Right-click the Menu in the panel → Configure… → Content → Content → Favorites (off)
-- **File:** [`settings_applets_menu_hide-favorites.feature.sh`](../features/settings_applets_menu_hide-favorites.feature.sh)
-
-**What it does:** Removes the 'Favorites' category from the start menu to keep the menu simple.
-
-![Right-click the Menu in the panel → Configure… → Content → Content → Favorites (off)](screenshots/en/settings_applets_menu_hide-favorites.png)
-
-<details>
-<summary>Executed commands</summary>
-
-```bash
-run_feature() {
-    CONFIG_DIR="${HOME}/.config/cinnamon/spices/menu@cinnamon.org/"
-    JSON=$(find "${CONFIG_DIR}" -maxdepth 1 -name "*.json" -type f | head -n1)
-    jq '."show-favorites".value=false' $JSON | sponge "$JSON"
-}
-```
-
-</details>
-
-<a id="settings_applets_menu_hide-home"></a>
-
-### Applets – Menu - Hide Home
-
-- **Preselected:** ✅ Yes
-- **In the GUI:** Right-click the Menu in the panel → Configure… → Content → Places → Home (off)
-- **File:** [`settings_applets_menu_hide-home.feature.sh`](../features/settings_applets_menu_hide-home.feature.sh)
-
-**What it does:** Removes the 'Home' (home folder) entry from the places in the start menu sidebar to keep the menu simple.
-
-![Right-click the Menu in the panel → Configure… → Content → Places → Home (off)](screenshots/en/settings_applets_menu_hide-home.png)
-
-<details>
-<summary>Executed commands</summary>
-
-```bash
-run_feature() {
-    CONFIG_DIR="${HOME}/.config/cinnamon/spices/menu@cinnamon.org/"
-    JSON=$(find "${CONFIG_DIR}" -maxdepth 1 -name "*.json" -type f | head -n1)
-    jq '."show-home".value=false' $JSON | sponge "$JSON"
-}
-```
-
-</details>
-
-<a id="settings_applets_menu_hide-recents"></a>
-
-### Applets – Menu - Hide Recents
-
-- **Preselected:** ✅ Yes
-- **In the GUI:** Right-click the Menu in the panel → Configure… → Content → Content → Recents (off)
-- **File:** [`settings_applets_menu_hide-recents.feature.sh`](../features/settings_applets_menu_hide-recents.feature.sh)
-
-**What it does:** Removes the 'Recents' category (recently opened files) from the start menu to keep the menu simple.
-
-![Right-click the Menu in the panel → Configure… → Content → Content → Recents (off)](screenshots/en/settings_applets_menu_hide-recents.png)
-
-<details>
-<summary>Executed commands</summary>
-
-```bash
-run_feature() {
-    CONFIG_DIR="${HOME}/.config/cinnamon/spices/menu@cinnamon.org/"
-    JSON=$(find "${CONFIG_DIR}" -maxdepth 1 -name "*.json" -type f | head -n1)
-    jq '."show-recents".value=false' $JSON | sponge "$JSON"
+    jq '."show-desktop".value=false | ."show-favorites".value=false | ."show-home".value=false | ."show-recents".value=false' "$JSON" | sponge "$JSON"
 }
 ```
 

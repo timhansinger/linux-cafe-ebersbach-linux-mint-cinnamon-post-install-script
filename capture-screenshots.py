@@ -12,7 +12,7 @@ Each feature that should get a screenshot defines these fields:
   FEATURE_SHOT_PRE        optional shell command run before and after (e.g. "nemo -q")
   FEATURE_SHOT_STEPS_EN   labels to click before the screenshot, separated by "|"
   FEATURE_SHOT_STEPS_DE   (tabs, pages, menu entries)
-  FEATURE_SHOT_TARGET_EN  label of the option to highlight
+  FEATURE_SHOT_TARGET_EN  label of the option to highlight (several separated by "|")
   FEATURE_SHOT_TARGET_DE
   FEATURE_SHOT_SEARCH_EN  optional text typed into the dialog's search field
   FEATURE_SHOT_SEARCH_DE  before looking for the target (for long lists)
@@ -360,8 +360,35 @@ def im(*names):
     return None
 
 
-def take_shot(window_ext, mark_ext, out_path, scale, popup_ext=None):
-    """Screenshot the screen, crop to window (+ popup menu) and draw the frame.
+def merge_marks(marks, gap):
+    """Merge frames that would overlap or touch (closer than gap) into one."""
+    marks = list(marks)
+    merged = True
+    while merged:
+        merged = False
+        for i in range(len(marks)):
+            for j in range(i + 1, len(marks)):
+                a, b = marks[i], marks[j]
+                if (a[0] - gap < b[0] + b[2] and b[0] - gap < a[0] + a[2] and
+                        a[1] - gap < b[1] + b[3] and b[1] - gap < a[1] + a[3]):
+                    x0, y0 = min(a[0], b[0]), min(a[1], b[1])
+                    x1 = max(a[0] + a[2], b[0] + b[2])
+                    y1 = max(a[1] + a[3], b[1] + b[3])
+                    marks[i] = (x0, y0, x1 - x0, y1 - y0)
+                    del marks[j]
+                    merged = True
+                    break
+            if merged:
+                break
+    return marks
+
+
+FRAME_PAD = 6      # space between option and frame (logical px)
+FRAME_STROKE = 4   # frame line width (logical px)
+
+
+def take_shot(window_ext, marks, out_path, scale, popup_ext=None):
+    """Screenshot the screen, crop to window (+ popup menu) and draw a frame per mark.
 
     Only the window and the popup are kept; with a popup, the rest of the
     bounding box (desktop, other windows) is made transparent.
@@ -384,17 +411,17 @@ def take_shot(window_ext, mark_ext, out_path, scale, popup_ext=None):
         subprocess.run([im("import"), "-window", "root", str(raw)], check=True)
         cmd = [im("magick", "convert"), str(raw),
                "-crop", f"{width}x{height}+{s(x0)}+{s(y0)}", "+repage"]
-        if mark_ext:
-            mx, my, mw, mh = mark_ext
-            pad, stroke = 6, s(4)
-            half = stroke // 2 + 1
+        pad, stroke = FRAME_PAD, s(FRAME_STROKE)
+        half = stroke // 2 + 1
+        if marks:
+            cmd += ["-fill", "none", "-stroke", HIGHLIGHT_COLOR, "-strokewidth", str(stroke)]
+        for mx, my, mw, mh in marks:
             # keep the frame inside the picture when the row touches the edge
             left = max(half, s(mx - x0 - pad))
             top = max(half, s(my - y0 - pad))
             right = min(width - half, s(mx - x0 + mw + pad))
             bottom = min(height - half, s(my - y0 + mh + pad))
-            cmd += ["-fill", "none", "-stroke", HIGHLIGHT_COLOR, "-strokewidth", str(stroke),
-                    "-draw", f"roundrectangle {left},{top} {right},{bottom} 10,10"]
+            cmd += ["-draw", f"roundrectangle {left},{top} {right},{bottom} 10,10"]
         if popup_ext:
             # alpha mask: white over window and popup, transparent elsewhere
             cmd += ["(", "+clone", "-alpha", "off", "-fill", "black", "-colorize", "100",
@@ -419,7 +446,7 @@ def run_shell(cmd):
 def capture(feature, lang, args):
     fid = feature["FEATURE_ID"]
     steps = [s.strip() for s in feature[f"FEATURE_SHOT_STEPS_{lang.upper()}"].split("|") if s.strip()]
-    target = feature[f"FEATURE_SHOT_TARGET_{lang.upper()}"]
+    targets = [t.strip() for t in feature[f"FEATURE_SHOT_TARGET_{lang.upper()}"].split("|") if t.strip()]
     out_dir = SHOT_DIR / lang
     out_dir.mkdir(parents=True, exist_ok=True)
     out_ok = out_dir / f"{fid}.png"
@@ -453,34 +480,43 @@ def capture(feature, lang, args):
             search(app, search_text)
             time.sleep(args.delay * 2)
 
-        if not target:
+        if not targets:
             raise ShotError("no FEATURE_SHOT_TARGET set")
-        acc = find_in_app(app, target)
-        if acc is None:
-            raise ShotError(f"target '{target}' not found")
-        window = toplevel(acc)
+        found = []
+        for target in targets:
+            acc = find_in_app(app, target)
+            if acc is None:
+                raise ShotError(f"target '{target}' not found")
+            found.append((target, acc))
+        # The window (and popup, if any) is taken from the first target
+        window = toplevel(found[0][1])
         window_ext = extents(window) or window_ext
         popup_ext = None
         # A menu entry lives in a popup: keep the main window in the picture
         if window.getRole() not in (pyatspi.ROLE_FRAME, pyatspi.ROLE_DIALOG):
             popup_ext = extents(window)
             window_ext = extents(windows(app)[-1]) or window_ext
-        mark = row_extents(acc, window_ext)
-        log(f"target '{acc.name}' role={acc.getRoleName()} extents={extents(acc)} frame={mark}")
-        # Rows inside a scrolled area can be wider than what is visible:
-        # keep the frame inside the window (or the popup it belongs to)
-        container = popup_ext if popup_ext and clip(mark, popup_ext) else window_ext
-        mark = clip(mark, container)
-        if mark is None:
-            raise ShotError(f"target '{target}' is outside the visible window area")
+        marks = []
+        for target, acc in found:
+            mark = row_extents(acc, window_ext)
+            log(f"target '{acc.name}' role={acc.getRoleName()} extents={extents(acc)} frame={mark}")
+            # Rows inside a scrolled area can be wider than what is visible:
+            # keep the frame inside the window (or the popup it belongs to)
+            container = popup_ext if popup_ext and clip(mark, popup_ext) else window_ext
+            mark = clip(mark, container)
+            if mark is None:
+                raise ShotError(f"target '{target}' is outside the visible window area")
+            marks.append(mark)
+        # neighbouring rows get one common frame instead of overlapping ones
+        marks = merge_marks(marks, 2 * FRAME_PAD + FRAME_STROKE)
         time.sleep(args.delay)
-        take_shot(window_ext, mark, out_ok, args.scale, popup_ext)
+        take_shot(window_ext, marks, out_ok, args.scale, popup_ext)
         out_unmarked.unlink(missing_ok=True)
         return None
     except ShotError as err:
         if window_ext:
             try:
-                take_shot(window_ext, None, out_unmarked, args.scale)
+                take_shot(window_ext, [], out_unmarked, args.scale)
             except Exception:
                 pass
         return str(err)

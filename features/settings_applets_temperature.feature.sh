@@ -10,6 +10,8 @@ FEATURE_GUI_DE="Systemeinstellungen → Applets → Herunterladen → Temperatur
 FEATURE_SHOT_CMD="cinnamon-settings applets"
 FEATURE_SHOT_TARGET_EN="Temperature"
 FEATURE_SHOT_TARGET_DE="Temperature"
+FEATURE_SHOT_SEARCH_EN="Temperature"
+FEATURE_SHOT_SEARCH_DE="Temperature"
 
 run_feature() {
     local applets_dir="$HOME/.local/share/cinnamon/applets"

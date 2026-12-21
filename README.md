@@ -60,7 +60,8 @@ sudo apt-get install -y python3-pyatspi imagemagick
 
 Which dialog to open and which option to frame is defined per feature with
 `FEATURE_SHOT_CMD`, `FEATURE_SHOT_PRE` (optional), `FEATURE_SHOT_STEPS_EN/DE` (labels to click
-first, separated by `|`), `FEATURE_SHOT_TARGET_EN/DE` and optionally `FEATURE_SHOT_SEARCH_EN/DE`
+first, separated by `|`), `FEATURE_SHOT_TARGET_EN/DE` (several options separated by `|`) and
+optionally `FEATURE_SHOT_SEARCH_EN/DE`
 (text typed into the dialog's search field first, for long lists). If the script cannot find an
 option, it saves an unmarked screenshot and lists it at the end; frame the option by hand
 (e.g. with Flameshot) and save it as `docs/screenshots/<lang>/<feature-id>.png`.

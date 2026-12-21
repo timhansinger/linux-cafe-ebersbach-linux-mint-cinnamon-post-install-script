@@ -287,10 +287,7 @@ run_feature() {
 | [Applets](#settings_applets_calendar_use-custom-format) | Calendar - Use custom format | ✅ Ja |
 | [Applets](#settings_applets_enable-trash) | Enable trash icon | ✅ Ja |
 | [Applets](#settings_applets_menu_disable-symbolic-category-icons) | Menu - Disable symbolic icons for categories | ✅ Ja |
-| [Applets](#settings_applets_menu_hide-desktop) | Menu - Hide Desktop | ✅ Ja |
-| [Applets](#settings_applets_menu_hide-favorites) | Menu - Hide Favorites | ✅ Ja |
-| [Applets](#settings_applets_menu_hide-home) | Menu - Hide Home | ✅ Ja |
-| [Applets](#settings_applets_menu_hide-recents) | Menu - Hide Recents | ✅ Ja |
+| [Applets](#settings_applets_menu_hide-desktop-favorites-home-recents) | Menu - Hide Desktop, Favorites, Home and Recents | ✅ Ja |
 | [Applets](#settings_applets_menu_set-sidebar-max-width-to-500) | Menu - Set maximum sidebar width to 500 | ✅ Ja |
 | [Applets](#settings_applets_printers_show-printer-icon-when-printing) | Printers - Show printer icon when printing | ✅ Ja |
 | [Applets](#settings_applets_show-desktop-to-left-side) | Move the 'Show Desktop' applet to the left side | ✅ Ja |
@@ -462,17 +459,17 @@ run_feature() {
 
 </details>
 
-<a id="settings_applets_menu_hide-desktop"></a>
+<a id="settings_applets_menu_hide-desktop-favorites-home-recents"></a>
 
-### Applets – Menu - Hide Desktop
+### Applets – Menu - Hide Desktop, Favorites, Home and Recents
 
 - **Vorausgewählt:** ✅ Ja
-- **In der Oberfläche:** Rechtsklick auf das Menü in der Leiste → Einrichten… → Inhalt → Orte → Schreibtisch (aus)
-- **Datei:** [`settings_applets_menu_hide-desktop.feature.sh`](../features/settings_applets_menu_hide-desktop.feature.sh)
+- **In der Oberfläche:** Rechtsklick auf das Menü in der Leiste → Einrichten… → Inhalt → Inhalt: Favoriten, Kürzliche (aus); Orte: Schreibtisch, Persönlicher Ordner (aus)
+- **Datei:** [`settings_applets_menu_hide-desktop-favorites-home-recents.feature.sh`](../features/settings_applets_menu_hide-desktop-favorites-home-recents.feature.sh)
 
-**Was passiert:** Entfernt den Eintrag „Schreibtisch“ aus den Orten in der Seitenleiste des Startmenüs, damit das Menü übersichtlich bleibt.
+**Was passiert:** Entfernt die Kategorien „Favoriten“ und „Kürzliche“ (zuletzt geöffnete Dateien) sowie die Einträge „Schreibtisch“ und „Persönlicher Ordner“ aus den Orten in der Seitenleiste des Startmenüs, damit das Menü übersichtlich bleibt.
 
-![Rechtsklick auf das Menü in der Leiste → Einrichten… → Inhalt → Orte → Schreibtisch (aus)](screenshots/de/settings_applets_menu_hide-desktop.png)
+![Rechtsklick auf das Menü in der Leiste → Einrichten… → Inhalt → Inhalt: Favoriten, Kürzliche (aus); Orte: Schreibtisch, Persönlicher Ordner (aus)](screenshots/de/settings_applets_menu_hide-desktop-favorites-home-recents.png)
 
 <details>
 <summary>Ausgeführte Befehle</summary>
@@ -481,82 +478,7 @@ run_feature() {
 run_feature() {
     CONFIG_DIR="${HOME}/.config/cinnamon/spices/menu@cinnamon.org/"
     JSON=$(find "${CONFIG_DIR}" -maxdepth 1 -name "*.json" -type f | head -n1)
-    jq '."show-desktop".value=false' $JSON | sponge "$JSON"
-}
-```
-
-</details>
-
-<a id="settings_applets_menu_hide-favorites"></a>
-
-### Applets – Menu - Hide Favorites
-
-- **Vorausgewählt:** ✅ Ja
-- **In der Oberfläche:** Rechtsklick auf das Menü in der Leiste → Einrichten… → Inhalt → Inhalt → Favoriten (aus)
-- **Datei:** [`settings_applets_menu_hide-favorites.feature.sh`](../features/settings_applets_menu_hide-favorites.feature.sh)
-
-**Was passiert:** Entfernt die Kategorie „Favoriten“ aus dem Startmenü, damit das Menü übersichtlich bleibt.
-
-![Rechtsklick auf das Menü in der Leiste → Einrichten… → Inhalt → Inhalt → Favoriten (aus)](screenshots/de/settings_applets_menu_hide-favorites.png)
-
-<details>
-<summary>Ausgeführte Befehle</summary>
-
-```bash
-run_feature() {
-    CONFIG_DIR="${HOME}/.config/cinnamon/spices/menu@cinnamon.org/"
-    JSON=$(find "${CONFIG_DIR}" -maxdepth 1 -name "*.json" -type f | head -n1)
-    jq '."show-favorites".value=false' $JSON | sponge "$JSON"
-}
-```
-
-</details>
-
-<a id="settings_applets_menu_hide-home"></a>
-
-### Applets – Menu - Hide Home
-
-- **Vorausgewählt:** ✅ Ja
-- **In der Oberfläche:** Rechtsklick auf das Menü in der Leiste → Einrichten… → Inhalt → Orte → Persönlicher Ordner (aus)
-- **Datei:** [`settings_applets_menu_hide-home.feature.sh`](../features/settings_applets_menu_hide-home.feature.sh)
-
-**Was passiert:** Entfernt den Eintrag „Persönlicher Ordner“ aus den Orten in der Seitenleiste des Startmenüs, damit das Menü übersichtlich bleibt.
-
-![Rechtsklick auf das Menü in der Leiste → Einrichten… → Inhalt → Orte → Persönlicher Ordner (aus)](screenshots/de/settings_applets_menu_hide-home.png)
-
-<details>
-<summary>Ausgeführte Befehle</summary>
-
-```bash
-run_feature() {
-    CONFIG_DIR="${HOME}/.config/cinnamon/spices/menu@cinnamon.org/"
-    JSON=$(find "${CONFIG_DIR}" -maxdepth 1 -name "*.json" -type f | head -n1)
-    jq '."show-home".value=false' $JSON | sponge "$JSON"
-}
-```
-
-</details>
-
-<a id="settings_applets_menu_hide-recents"></a>
-
-### Applets – Menu - Hide Recents
-
-- **Vorausgewählt:** ✅ Ja
-- **In der Oberfläche:** Rechtsklick auf das Menü in der Leiste → Einrichten… → Inhalt → Inhalt → Kürzliche (aus)
-- **Datei:** [`settings_applets_menu_hide-recents.feature.sh`](../features/settings_applets_menu_hide-recents.feature.sh)
-
-**Was passiert:** Entfernt die Kategorie „Kürzliche“ (zuletzt geöffnete Dateien) aus dem Startmenü, damit das Menü übersichtlich bleibt.
-
-![Rechtsklick auf das Menü in der Leiste → Einrichten… → Inhalt → Inhalt → Kürzliche (aus)](screenshots/de/settings_applets_menu_hide-recents.png)
-
-<details>
-<summary>Ausgeführte Befehle</summary>
-
-```bash
-run_feature() {
-    CONFIG_DIR="${HOME}/.config/cinnamon/spices/menu@cinnamon.org/"
-    JSON=$(find "${CONFIG_DIR}" -maxdepth 1 -name "*.json" -type f | head -n1)
-    jq '."show-recents".value=false' $JSON | sponge "$JSON"
+    jq '."show-desktop".value=false | ."show-favorites".value=false | ."show-home".value=false | ."show-recents".value=false' "$JSON" | sponge "$JSON"
 }
 ```
 
