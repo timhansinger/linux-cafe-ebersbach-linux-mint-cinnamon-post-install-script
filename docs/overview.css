@@ -1,0 +1,277 @@
+/* Layout of the PDFs built by generate-docs.sh with WeasyPrint:
+   body.short = docs/FEATURES-OVERVIEW.<lang>.pdf (two columns, cropped screenshots)
+   body.long  = docs/FEATURES.<lang>.pdf (one feature per row, whole screenshots) */
+
+@page {
+  size: A4;
+  margin: 13mm 11mm 14mm 11mm;
+  @bottom-left {
+    content: string(doctitle) "  ·  " string(docversion);
+    font: 7pt "Noto Sans", "Ubuntu", "DejaVu Sans", sans-serif;
+    color: #8a8f98;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 7pt "Noto Sans", "Ubuntu", "DejaVu Sans", sans-serif;
+    color: #8a8f98;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-family: "Noto Sans", "Ubuntu", "DejaVu Sans", sans-serif;
+  font-size: 8pt;
+  line-height: 1.35;
+  color: #1f2328;
+  background: #fff;
+}
+
+body { margin: 0; }
+
+/* ---------- Title block ---------- */
+
+header.doc {
+  border-bottom: 2px solid #87b158;          /* Mint green */
+  padding-bottom: 2.5mm;
+  margin-bottom: 3mm;
+}
+
+header.doc .logo {
+  float: right;
+  height: 15mm;
+  margin: -1mm 0 1mm 6mm;
+}
+
+header.doc::after { content: ""; display: block; clear: both; }
+
+header.doc h1 {
+  string-set: doctitle content();
+  font-size: 15pt;
+  line-height: 1.2;
+  margin: 0 0 1mm 0;
+}
+
+header.doc p { margin: 0 0 1.5mm 0; color: #444b55; max-width: 175mm; }
+
+/* "Stand: … · Version abc1234 · github.com/…" */
+header.doc p.meta { font-size: 7pt; color: #6a717b; margin-top: 1mm; }
+header.doc p.meta .version { string-set: docversion content(); }
+header.doc p.meta a { color: #3b7dd8; text-decoration: none; }
+
+.legend { font-size: 7.5pt; color: #444b55; margin-bottom: 1mm; }
+.legend .badge { margin-right: 1mm; }
+.legend span.item { margin-right: 5mm; }
+
+/* ---------- Default selection (page 1) ---------- */
+
+section.checklist h2 {
+  font-size: 12pt;
+  margin: 0 0 1mm 0;
+}
+
+.check-intro { margin: 0 0 2mm 0; color: #444b55; }
+
+.check-legend {
+  margin: 0 0 5mm 0;
+  font-size: 7.5pt;
+  color: #444b55;
+}
+
+.check-legend .state { margin-right: 1.8mm; }
+.check-legend .state.off { margin-left: 6mm; }
+
+/* two columns, filled by generate-docs.sh */
+.check-columns::after { content: ""; display: block; clear: both; }
+.check-col { float: left; width: 48%; }
+.check-col + .check-col { float: right; }
+
+.check-group {
+  break-inside: avoid;
+  margin-bottom: 4mm;
+}
+
+.check-group h3 {
+  font-size: 9pt;
+  color: var(--cat);
+  border-bottom: 0.5mm solid var(--cat);
+  padding-bottom: 0.5mm;
+  margin: 0 0 1.2mm 0;
+}
+
+.check-group h3 .count {
+  float: right;
+  font-size: 7pt;
+  font-weight: normal;
+  color: #6a717b;
+  padding-top: 0.6mm;
+}
+
+.check-group ul { list-style: none; margin: 0; padding: 0; }
+
+.check-group li {
+  font-size: 8pt;
+  padding: 0.75mm 0 0.75mm 6mm;
+  text-indent: -6mm;
+  border-bottom: 0.2mm dotted #d0d4d9;
+}
+
+.check-group li b { font-weight: 600; }
+.check-group li a { color: inherit; text-decoration: none; }
+.check-group li.off { color: #6a717b; }
+.check-group li.off b { color: #4a515b; }
+
+/* status square: green with tick = preselected, empty grey = optional */
+.state {
+  display: inline-block;
+  width: 3.4mm;
+  height: 3.4mm;
+  line-height: 3.4mm;
+  border-radius: 0.7mm;
+  margin-right: 2.6mm;
+  vertical-align: -0.6mm;
+  text-indent: 0;
+  text-align: center;
+  font-size: 6.5pt;
+  font-weight: bold;
+}
+
+.state.on  { background: #5f9134; color: #fff; border: 0.3mm solid #5f9134; }
+.state.off { background: #fff; border: 0.3mm solid #b4bac2; }
+
+.details { break-before: page; }
+
+/* ---------- Category ---------- */
+
+section.category { margin-top: 3mm; }
+
+section.category h2 {
+  font-size: 10.5pt;
+  margin: 0 0 2mm 0;
+  padding: 1.2mm 3mm;
+  color: #fff;
+  background: var(--cat);
+  border-radius: 1.5mm;
+  break-after: avoid;
+}
+
+section.category h2 .count {
+  float: right;
+  font-weight: normal;
+  font-size: 8pt;
+  opacity: 0.9;
+}
+
+.cards {
+  column-count: 2;
+  column-gap: 4mm;
+}
+
+/* ---------- Feature card ---------- */
+
+.card {
+  break-inside: avoid;
+  border: 0.3mm solid #d8dce1;
+  border-left: 1.2mm solid var(--cat);
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.5mm 2mm 2.5mm;
+  margin: 0 0 2.5mm 0;
+  background: #fff;
+}
+
+.card .head { margin-bottom: 0.8mm; }
+
+.card h3 {
+  display: inline;
+  font-size: 8.8pt;
+  margin: 0;
+}
+
+.card h3 .action, .checklist li .action { font-weight: normal; }
+
+.badge {
+  display: inline-block;
+  font-size: 6.5pt;
+  font-weight: bold;
+  padding: 0.1mm 1.4mm;
+  border-radius: 1.5mm;
+  white-space: nowrap;
+  vertical-align: 0.3mm;
+}
+
+.card .badge { float: right; margin-left: 2mm; }
+
+.badge.on  { background: #dff0d0; color: #3d6b16; border: 0.25mm solid #a8cf85; }
+.badge.off { background: #f1f2f4; color: #6a717b; border: 0.25mm solid #d0d4d9; }
+
+.card p.what { margin: 0; }
+
+.card p.gui {
+  margin: 1mm 0 0 0;
+  font-size: 7pt;
+  color: #59616b;
+}
+
+.card p.gui b { color: #3a4048; }
+.card p.gui .sep { color: #87b158; font-weight: bold; }
+
+/* Same zoom for every screenshot (all taken at 2x scaling): 240 dpi makes
+   the dialog text about 9pt; wide crops are shrunk to the column width. */
+.card img.shot {
+  display: block;
+  image-resolution: 240dpi;
+  width: auto;
+  max-width: 100%;
+  max-height: 50mm;
+  margin-top: 1.5mm;
+  border: 0.25mm solid #d8dce1;
+  border-radius: 0.8mm;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 0.92em;
+  background: #f1f2f4;
+  padding: 0 0.6mm;
+  border-radius: 0.5mm;
+}
+
+/* ---------- Category colours ---------- */
+
+.cat-browser   { --cat: #3b7dd8; }
+.cat-fonts     { --cat: #8a5cc2; }
+.cat-media     { --cat: #d9663b; }
+.cat-printer   { --cat: #5a6b7d; }
+.cat-settings  { --cat: #5f9134; }
+.cat-software  { --cat: #2a9d8f; }
+.cat-support   { --cat: #c2477a; }
+.cat-wallpaper { --cat: #b8891c; }
+.cat-other     { --cat: #6a717b; }
+
+/* ---------- Detailed version (body.long) ---------- */
+
+body.long .cards { column-count: 1; }
+
+body.long section.category { margin-top: 5mm; }
+
+body.long .card {
+  padding: 2.5mm 3.5mm 3mm 3.5mm;
+  margin-bottom: 4mm;
+}
+
+body.long .card h3 { font-size: 10pt; }
+body.long .card p.what { font-size: 8.8pt; }
+body.long .card p.gui { font-size: 7.8pt; }
+
+body.long .card p.file {
+  margin: 0.8mm 0 0 0;
+  font-size: 7pt;
+  color: #8a8f98;
+}
+
+body.long .card img.shot {
+  image-resolution: 220dpi;
+  max-width: 100%;
+  max-height: 92mm;
+  margin-top: 2.5mm;
+}

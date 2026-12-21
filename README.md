@@ -10,6 +10,10 @@ To run the post install script execute:
 # Dry-run:
 # ./run.sh --dry-run
 
+# The menu is shown in German if the system language is German, otherwise in
+# English. To choose the language yourself:
+# ./run.sh --lang de
+
 # Show the help:
 # ./run.sh --help
 ```
@@ -25,6 +29,12 @@ bash -c '. "./features/software_okular.feature.sh" && run_feature'
 An explanation of every feature (what it does, where the setting is in the GUI and
 whether it is preselected) is available in
 [English](docs/FEATURES.en.md) and [German](docs/FEATURES.de.md).
+For printing or handing out there are two PDFs per language (without the executed commands):
+
+- detailed, one feature per row with the whole screenshot:
+  [English](docs/FEATURES.en.pdf), [German](docs/FEATURES.de.pdf)
+- short overview (about 6 pages) with the default selection on page 1 and small screenshots:
+  [English](docs/FEATURES-OVERVIEW.en.pdf), [German](docs/FEATURES-OVERVIEW.de.pdf)
 
 These files are generated from the feature files. After adding or changing a feature run:
 
@@ -33,9 +43,23 @@ These files are generated from the feature files. After adding or changing a fea
 
 # Only check that every feature is documented and docs/ is up to date:
 # ./generate-docs.sh --check
+# Only the Markdown, no PDFs:
+# ./generate-docs.sh --no-print
 ```
 
-When creating a new feature, add these fields below `FEATURE_DEFAULT`
+The PDFs need WeasyPrint and ImageMagick (`sudo apt-get install -y weasyprint imagemagick`);
+without them only the Markdown is written. The layout of both PDFs is in `docs/overview.css`,
+the logo in `docs/assets/mitmacherei-logo.png`.
+
+When creating a new feature, add a short title below `FEATURE_DESC`. It is shown in
+the `run.sh` menu and in the docs, so keep it at 50 characters or less (form "Area: action"):
+
+```bash
+FEATURE_TITLE_EN="Nemo: 'New folder' button in the toolbar"
+FEATURE_TITLE_DE="Nemo: Knopf „Neuer Ordner“ in Werkzeugleiste"
+```
+
+and these fields below `FEATURE_DEFAULT`
 (`FEATURE_GUI_*` only if the setting can also be changed in the GUI):
 
 ```bash

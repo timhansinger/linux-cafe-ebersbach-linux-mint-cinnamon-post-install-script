@@ -21,15 +21,15 @@ This page describes every feature offered by `run.sh`: what it does, where the s
 
 ## Browser
 
-| Feature | Short description | Preselected |
-|---|---|---|
-| [Brave Browser](#browser_brave) | Install Brave Browser package via script | ⬜ No |
-| [Chromium](#browser_chromium) | Install Chromium package via apt | ⬜ No |
-| [Google Chrome](#browser_google-chrome) | Install Google Chrome via official .deb | ⬜ No |
+| Feature | Preselected |
+|---|---|
+| [Install Brave Browser](#browser_brave) | ⬜ No |
+| [Install Chromium](#browser_chromium) | ⬜ No |
+| [Install Google Chrome](#browser_google-chrome) | ⬜ No |
 
 <a id="browser_brave"></a>
 
-### Brave Browser – Install Brave Browser package via script
+### Install Brave Browser
 
 - **Preselected:** ⬜ No
 - **File:** [`browser_brave.feature.sh`](../features/browser_brave.feature.sh)
@@ -49,7 +49,7 @@ run_feature() {
 
 <a id="browser_chromium"></a>
 
-### Chromium – Install Chromium package via apt
+### Install Chromium
 
 - **Preselected:** ⬜ No
 - **File:** [`browser_chromium.feature.sh`](../features/browser_chromium.feature.sh)
@@ -69,7 +69,7 @@ run_feature() {
 
 <a id="browser_google-chrome"></a>
 
-### Google Chrome – Install Google Chrome via official .deb
+### Install Google Chrome
 
 - **Preselected:** ⬜ No
 - **File:** [`browser_google-chrome.feature.sh`](../features/browser_google-chrome.feature.sh)
@@ -102,14 +102,14 @@ run_feature() {
 
 ## Fonts
 
-| Feature | Short description | Preselected |
-|---|---|---|
-| [Remove Noto fonts](#fonts_remove-noto-fonts) | Removes most Noto fonts via apt purge | ⬜ No |
-| [TTF MSCoreFonts Installer](#fonts_ttf-mscorefonts-installer) | Installer for Microsoft TrueType core fonts via apt | ✅ Yes |
+| Feature | Preselected |
+|---|---|
+| [Remove most Noto fonts](#fonts_remove-noto-fonts) | ⬜ No |
+| [Install Microsoft fonts (Arial, …)](#fonts_ttf-mscorefonts-installer) | ✅ Yes |
 
 <a id="fonts_remove-noto-fonts"></a>
 
-### Remove Noto fonts – Removes most Noto fonts via apt purge
+### Remove most Noto fonts
 
 - **Preselected:** ⬜ No
 - **File:** [`fonts_remove-noto-fonts.feature.sh`](../features/fonts_remove-noto-fonts.feature.sh)
@@ -131,7 +131,7 @@ run_feature() {
 
 <a id="fonts_ttf-mscorefonts-installer"></a>
 
-### TTF MSCoreFonts Installer – Installer for Microsoft TrueType core fonts via apt
+### Install Microsoft fonts (Arial, …)
 
 - **Preselected:** ✅ Yes
 - **File:** [`fonts_ttf-mscorefonts-installer.feature.sh`](../features/fonts_ttf-mscorefonts-installer.feature.sh)
@@ -158,16 +158,16 @@ run_feature() {
 
 ## Media
 
-| Feature | Short description | Preselected |
-|---|---|---|
-| [FFmpeg](#media_ffmpeg) | Install FFmpeg package via apt | ✅ Yes |
-| [Video downloader (Video Downloader)](#media_video-downloader) | Install Video Downloader via flatpak | ⬜ No |
-| [VLC](#media_vlc) | Install VLC package via apt | ✅ Yes |
-| [Webcam software (Cheese)](#media_webcam-software) | Install Cheese package via apt (Webcam) | ⬜ No |
+| Feature | Preselected |
+|---|---|
+| [Install FFmpeg (video formats)](#media_ffmpeg) | ✅ Yes |
+| [Install Video Downloader](#media_video-downloader) | ⬜ No |
+| [Install VLC media player](#media_vlc) | ✅ Yes |
+| [Install Cheese (webcam)](#media_webcam-software) | ⬜ No |
 
 <a id="media_ffmpeg"></a>
 
-### FFmpeg – Install FFmpeg package via apt
+### Install FFmpeg (video formats)
 
 - **Preselected:** ✅ Yes
 - **File:** [`media_ffmpeg.feature.sh`](../features/media_ffmpeg.feature.sh)
@@ -187,7 +187,7 @@ run_feature() {
 
 <a id="media_video-downloader"></a>
 
-### Video downloader (Video Downloader) – Install Video Downloader via flatpak
+### Install Video Downloader
 
 - **Preselected:** ⬜ No
 - **File:** [`media_video-downloader.feature.sh`](../features/media_video-downloader.feature.sh)
@@ -209,7 +209,7 @@ run_feature() {
 
 <a id="media_vlc"></a>
 
-### VLC – Install VLC package via apt
+### Install VLC media player
 
 - **Preselected:** ✅ Yes
 - **File:** [`media_vlc.feature.sh`](../features/media_vlc.feature.sh)
@@ -229,7 +229,7 @@ run_feature() {
 
 <a id="media_webcam-software"></a>
 
-### Webcam software (Cheese) – Install Cheese package via apt (Webcam)
+### Install Cheese (webcam)
 
 - **Preselected:** ⬜ No
 - **File:** [`media_webcam-software.feature.sh`](../features/media_webcam-software.feature.sh)
@@ -251,13 +251,13 @@ run_feature() {
 
 ## Printer
 
-| Feature | Short description | Preselected |
-|---|---|---|
-| [HP Linux Printing and Imaging System (HPLIP)](#printer_hplip) | Install HPLIP package via apt | ⬜ No |
+| Feature | Preselected |
+|---|---|
+| [Install HPLIP (HP printers and scanners)](#printer_hplip) | ⬜ No |
 
 <a id="printer_hplip"></a>
 
-### HP Linux Printing and Imaging System (HPLIP) – Install HPLIP package via apt
+### Install HPLIP (HP printers and scanners)
 
 - **Preselected:** ⬜ No
 - **File:** [`printer_hplip.feature.sh`](../features/printer_hplip.feature.sh)
@@ -279,37 +279,37 @@ run_feature() {
 
 ## Settings
 
-| Feature | Short description | Preselected |
-|---|---|---|
-| [Alt-Tab switcher](#settings_alttab-switcher_change-style-to-coverflow) | Change style to 'coverflow' | ✅ Yes |
-| [Alt-Tab switcher](#settings_alttab-switcher_show-all-workspaces) | Show windows from all workspaces | ✅ Yes |
-| [Alt-Tab switcher](#settings_alttab-switcher_show-current-monitor) | Show windows from current monitor | ✅ Yes |
-| [Applets](#settings_applets_calendar_use-custom-format) | Calendar - Use custom format | ✅ Yes |
-| [Applets](#settings_applets_enable-trash) | Enable trash icon | ✅ Yes |
-| [Applets](#settings_applets_menu_disable-symbolic-category-icons) | Menu - Disable symbolic icons for categories | ✅ Yes |
-| [Applets](#settings_applets_menu_hide-desktop-favorites-home-recents) | Menu - Hide Desktop, Favorites, Home and Recents | ✅ Yes |
-| [Applets](#settings_applets_menu_set-sidebar-max-width-to-500) | Menu - Set maximum sidebar width to 500 | ✅ Yes |
-| [Applets](#settings_applets_printers_show-printer-icon-when-printing) | Printers - Show printer icon when printing | ✅ Yes |
-| [Applets](#settings_applets_show-desktop-to-left-side) | Move the 'Show Desktop' applet to the left side | ✅ Yes |
-| [Applets](#settings_applets_temperature) | Install Temperature applet (temperature@fevimu) | ✅ Yes |
-| [Bluetooth](#settings_bluetooth_turn-off) | Turn Bluetooth off | ✅ Yes |
-| [Extensions](#settings_extensions_desktop-cube) | Install Desktop Cube extension (DesktopCube@yare) | ⬜ No |
-| [Nemo](#settings_nemo_disable-delete-command-that-bypasses-trash) | Disable a Delete command that bypasses Trash | ✅ Yes |
-| [Nemo](#settings_nemo_hide-mounted-drives-on-desktop) | Hide mounted drives on desktop | ✅ Yes |
-| [Nemo](#settings_nemo_image-converter-and-additional-tools) | Install and activate Nemo Image Converter and additional tools | ✅ Yes |
-| [Nemo](#settings_nemo_show-new-folder-icon-in-toolbar) | Show New Folder icon in Toolbar | ✅ Yes |
-| [Software Manager](#settings_software-manager_allow-unverified-flatpaks) | Show unverified Flatpaks (not recommended) | ⬜ No |
-| [System Information](#settings_system-information_ignore-timeshift-no-setup-report) | Ignore the timeshift-no-setup report | ✅ Yes |
-| [Touchpad](#settings_touchpad_disable-when-mouse-connected) | Disable touchpad when an external mouse is connected | ⬜ No |
-| [Update Manager](#settings_update-manager_hide-tray-icon) | Hide the tray icon if no updates are available | ✅ Yes |
-| [Update Manager](#settings_update-manager_hide-window-after-update) | Hide the update manager after applying updates | ✅ Yes |
-| [Update Manager](#settings_update-manager_show-size-column) | Show Size Column | ✅ Yes |
-| [Update Manager](#settings_update-manager_tracker-security-only) | Only show notifications for security and kernel updates | ✅ Yes |
-| [Windows](#settings_windows_increase-draggable-border-width) | Increase draggable border width | ✅ Yes |
+| Feature | Preselected |
+|---|---|
+| [Alt-Tab: coverflow (3D) style](#settings_alttab-switcher_change-style-to-coverflow) | ✅ Yes |
+| [Alt-Tab: windows from all workspaces](#settings_alttab-switcher_show-all-workspaces) | ✅ Yes |
+| [Alt-Tab: only windows of the current monitor](#settings_alttab-switcher_show-current-monitor) | ✅ Yes |
+| [Clock: show weekday and date](#settings_applets_calendar_use-custom-format) | ✅ Yes |
+| [Panel: add trash applet](#settings_applets_enable-trash) | ✅ Yes |
+| [Menu: coloured category icons](#settings_applets_menu_disable-symbolic-category-icons) | ✅ Yes |
+| [Menu: hide Desktop, Favorites, Home, Recents](#settings_applets_menu_hide-desktop-favorites-home-recents) | ✅ Yes |
+| [Menu: sidebar max. 500 px wide](#settings_applets_menu_set-sidebar-max-width-to-500) | ✅ Yes |
+| [Panel: printer icon only while printing](#settings_applets_printers_show-printer-icon-when-printing) | ✅ Yes |
+| [Panel: 'Show desktop' button to the left](#settings_applets_show-desktop-to-left-side) | ✅ Yes |
+| [Panel: add CPU temperature applet](#settings_applets_temperature) | ✅ Yes |
+| [Bluetooth: turn off](#settings_bluetooth_turn-off) | ✅ Yes |
+| [Install Desktop Cube (3D workspaces)](#settings_extensions_desktop-cube) | ⬜ No |
+| [Nemo: hide 'Delete' that bypasses trash](#settings_nemo_disable-delete-command-that-bypasses-trash) | ✅ Yes |
+| [Desktop: hide mounted drives](#settings_nemo_hide-mounted-drives-on-desktop) | ✅ Yes |
+| [Nemo: image converter and extra tools](#settings_nemo_image-converter-and-additional-tools) | ✅ Yes |
+| [Nemo: 'New folder' button in the toolbar](#settings_nemo_show-new-folder-icon-in-toolbar) | ✅ Yes |
+| [Software Manager: show unverified Flatpaks](#settings_software-manager_allow-unverified-flatpaks) | ⬜ No |
+| [System reports: ignore Timeshift reminder](#settings_system-information_ignore-timeshift-no-setup-report) | ✅ Yes |
+| [Touchpad: off while a mouse is connected](#settings_touchpad_disable-when-mouse-connected) | ⬜ No |
+| [Updates: tray icon only when needed](#settings_update-manager_hide-tray-icon) | ✅ Yes |
+| [Updates: hide window after updating](#settings_update-manager_hide-window-after-update) | ✅ Yes |
+| [Updates: show size column](#settings_update-manager_show-size-column) | ✅ Yes |
+| [Updates: notify only for security/kernel](#settings_update-manager_tracker-security-only) | ✅ Yes |
+| [Windows: wider border for resizing](#settings_windows_increase-draggable-border-width) | ✅ Yes |
 
 <a id="settings_alttab-switcher_change-style-to-coverflow"></a>
 
-### Alt-Tab switcher – Change style to 'coverflow'
+### Alt-Tab: coverflow (3D) style
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** System Settings → Windows → Alt-Tab → Alt-Tab switcher style → Coverflow (3D)
@@ -333,7 +333,7 @@ run_feature() {
 
 <a id="settings_alttab-switcher_show-all-workspaces"></a>
 
-### Alt-Tab switcher – Show windows from all workspaces
+### Alt-Tab: windows from all workspaces
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** System Settings → Windows → Alt-Tab → Show windows from all workspaces
@@ -356,7 +356,7 @@ run_feature() {
 
 <a id="settings_alttab-switcher_show-current-monitor"></a>
 
-### Alt-Tab switcher – Show windows from current monitor
+### Alt-Tab: only windows of the current monitor
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** System Settings → Windows → Alt-Tab → Show windows from current monitor
@@ -379,7 +379,7 @@ run_feature() {
 
 <a id="settings_applets_calendar_use-custom-format"></a>
 
-### Applets – Calendar - Use custom format
+### Clock: show weekday and date
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** Right-click the clock in the panel → Configure… → Display → Use a custom date format / Date format
@@ -405,7 +405,7 @@ run_feature() {
 
 <a id="settings_applets_enable-trash"></a>
 
-### Applets – Enable trash icon
+### Panel: add trash applet
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** System Settings → Applets → Trash → + (Add to panel)
@@ -436,7 +436,7 @@ run_feature() {
 
 <a id="settings_applets_menu_disable-symbolic-category-icons"></a>
 
-### Applets – Menu - Disable symbolic icons for categories
+### Menu: coloured category icons
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** Right-click the Menu in the panel → Configure… → Appearance → Options → Use symbolic icons for categories (off)
@@ -461,7 +461,7 @@ run_feature() {
 
 <a id="settings_applets_menu_hide-desktop-favorites-home-recents"></a>
 
-### Applets – Menu - Hide Desktop, Favorites, Home and Recents
+### Menu: hide Desktop, Favorites, Home, Recents
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** Right-click the Menu in the panel → Configure… → Content → Content: Favorites, Recents (off); Places: Desktop, Home (off)
@@ -486,7 +486,7 @@ run_feature() {
 
 <a id="settings_applets_menu_set-sidebar-max-width-to-500"></a>
 
-### Applets – Menu - Set maximum sidebar width to 500
+### Menu: sidebar max. 500 px wide
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** Right-click the Menu in the panel → Configure… → Appearance → Options → Maximum sidebar width (px)
@@ -511,7 +511,7 @@ run_feature() {
 
 <a id="settings_applets_printers_show-printer-icon-when-printing"></a>
 
-### Applets – Printers - Show printer icon when printing
+### Panel: printer icon only while printing
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** System Settings → Applets → Printers → Configure → Show printer icon → When printing
@@ -536,7 +536,7 @@ run_feature() {
 
 <a id="settings_applets_show-desktop-to-left-side"></a>
 
-### Applets – Move the 'Show Desktop' applet to the left side
+### Panel: 'Show desktop' button to the left
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** Right-click the panel → Panel edit mode → drag the Corner bar applet to the left
@@ -565,7 +565,7 @@ run_feature() {
 
 <a id="settings_applets_temperature"></a>
 
-### Applets – Install Temperature applet (temperature@fevimu)
+### Panel: add CPU temperature applet
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** System Settings → Applets → Download → Temperature → install, then + (Add to panel)
@@ -612,7 +612,7 @@ run_feature() {
 
 <a id="settings_bluetooth_turn-off"></a>
 
-### Bluetooth – Turn Bluetooth off
+### Bluetooth: turn off
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** Bluetooth icon in the panel → Turn Bluetooth off (or the Bluetooth Manager)
@@ -633,7 +633,7 @@ run_feature() {
 
 <a id="settings_extensions_desktop-cube"></a>
 
-### Extensions – Install Desktop Cube extension (DesktopCube@yare)
+### Install Desktop Cube (3D workspaces)
 
 - **Preselected:** ⬜ No
 - **In the GUI:** System Settings → Extensions → Download → Desktop Cube → install, then +
@@ -677,7 +677,7 @@ run_feature() {
 
 <a id="settings_nemo_disable-delete-command-that-bypasses-trash"></a>
 
-### Nemo – Disable a Delete command that bypasses Trash
+### Nemo: hide 'Delete' that bypasses trash
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** Files (Nemo) → Edit → Preferences → Behavior → Trash → Include a Delete command that bypasses Trash (off)
@@ -700,7 +700,7 @@ run_feature() {
 
 <a id="settings_nemo_hide-mounted-drives-on-desktop"></a>
 
-### Nemo – Hide mounted drives on desktop
+### Desktop: hide mounted drives
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** System Settings → Desktop → Desktop Icons → Mounted Drives (off)
@@ -723,7 +723,7 @@ run_feature() {
 
 <a id="settings_nemo_image-converter-and-additional-tools"></a>
 
-### Nemo – Install and activate Nemo Image Converter and additional tools
+### Nemo: image converter and extra tools
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** Files (Nemo) → Edit → Plugins (enable/disable extensions and actions)
@@ -836,7 +836,7 @@ run_feature() {
 
 <a id="settings_nemo_show-new-folder-icon-in-toolbar"></a>
 
-### Nemo – Show New Folder icon in Toolbar
+### Nemo: 'New folder' button in the toolbar
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** Files (Nemo) → Edit → Preferences → Toolbar → Visible Buttons → New folder
@@ -859,7 +859,7 @@ run_feature() {
 
 <a id="settings_software-manager_allow-unverified-flatpaks"></a>
 
-### Software Manager – Show unverified Flatpaks (not recommended)
+### Software Manager: show unverified Flatpaks
 
 - **Preselected:** ⬜ No
 - **In the GUI:** Software Manager → menu (☰) → Preferences → Flatpaks → Show unverified Flatpaks (not recommended)
@@ -880,20 +880,42 @@ run_feature() {
 
 <a id="settings_system-information_ignore-timeshift-no-setup-report"></a>
 
-### System Information – Ignore the timeshift-no-setup report
+### System reports: ignore Timeshift reminder
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** System Reports → select the report 'Set up the system restore utility' → Ignore this report
 - **File:** [`settings_system-information_ignore-timeshift-no-setup-report.feature.sh`](../features/settings_system-information_ignore-timeshift-no-setup-report.feature.sh)
 
-**What it does:** Hides the system report 'Set up the system restore utility' (Timeshift not configured), so no warning icon about it appears in the panel.
+**What it does:** Hides the system report 'Set up the system restore utility' (Timeshift not configured), so no warning icon about it appears in the panel. The report tray icon is restarted so that the warning disappears immediately. Reports you have already ignored stay ignored.
 
 <details>
 <summary>Executed commands</summary>
 
 ```bash
 run_feature() {
-    dconf write /com/linuxmint/report/ignored-reports "@as ['timeshift-no-setup']"
+    local report="timeshift-no-setup"
+    local current new_list
+
+    # Add the report to the ignore list (keep reports that are already ignored)
+    current=$(gsettings get com.linuxmint.report ignored-reports)
+    new_list=$(python3 -c '
+import ast, sys
+current, report = sys.argv[1], sys.argv[2]
+items = ast.literal_eval(current.replace("@as ", "", 1))
+if report not in items:
+    items.append(report)
+print("[" + ", ".join(repr(i) for i in items) + "]")
+' "$current" "$report") || return 1
+    gsettings set com.linuxmint.report ignored-reports "$new_list"
+
+    # The tray reads the list only at startup (and on its periodic refresh),
+    # so restart it to remove the warning icon right away.
+    if pgrep -x mintreport-tray >/dev/null || pgrep -f mintreport/tray.py >/dev/null; then
+        pkill -x mintreport-tray
+        pkill -f mintreport/tray.py
+        sleep 1
+        setsid -f mintreport-tray >/dev/null 2>&1 </dev/null
+    fi
 }
 ```
 
@@ -901,7 +923,7 @@ run_feature() {
 
 <a id="settings_touchpad_disable-when-mouse-connected"></a>
 
-### Touchpad – Disable touchpad when an external mouse is connected
+### Touchpad: off while a mouse is connected
 
 - **Preselected:** ⬜ No
 - **In the GUI:** System Settings → Mouse and Touchpad → Touchpad → Touchpad is → Disabled when a mouse is attached
@@ -924,7 +946,7 @@ run_feature() {
 
 <a id="settings_update-manager_hide-tray-icon"></a>
 
-### Update Manager – Hide the tray icon if no updates are available
+### Updates: tray icon only when needed
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** Update Manager → Edit → Preferences → Options → Interface → Only show a tray icon when updates are available or in case of errors
@@ -947,7 +969,7 @@ run_feature() {
 
 <a id="settings_update-manager_hide-window-after-update"></a>
 
-### Update Manager – Hide the update manager after applying updates
+### Updates: hide window after updating
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** Update Manager → Edit → Preferences → Options → Interface → Hide the update manager after applying updates
@@ -970,7 +992,7 @@ run_feature() {
 
 <a id="settings_update-manager_show-size-column"></a>
 
-### Update Manager – Show Size Column
+### Updates: show size column
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** Update Manager → View → Visible Columns → Size
@@ -993,7 +1015,7 @@ run_feature() {
 
 <a id="settings_update-manager_tracker-security-only"></a>
 
-### Update Manager – Only show notifications for security and kernel updates
+### Updates: notify only for security/kernel
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** Update Manager → Edit → Preferences → Options → Notifications → Only show notifications for security and kernel updates
@@ -1016,7 +1038,7 @@ run_feature() {
 
 <a id="settings_windows_increase-draggable-border-width"></a>
 
-### Windows – Increase draggable border width
+### Windows: wider border for resizing
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** System Settings → Windows → Behavior → Moving and Resizing Windows → Draggable border width
@@ -1042,17 +1064,17 @@ run_feature() {
 
 ## Software
 
-| Feature | Short description | Preselected |
-|---|---|---|
-| [CD/DVD burning](#software_cd-dvd-burning) | Install K3b package via apt (CD/DVD burning) | ⬜ No |
-| [GParted](#software_gparted) | Install GParted package via apt | ⬜ No |
-| [Okular](#software_okular) | Install Okular package via apt | ✅ Yes |
-| [OnlyOffice](#software_onlyoffice) | Install OnlyOffice package via flatpak | ⬜ No |
-| [XnView MP](#software_xnview_mp) | Install XnView MP via flatpak | ✅ Yes |
+| Feature | Preselected |
+|---|---|
+| [Install K3b (CD/DVD burning)](#software_cd-dvd-burning) | ⬜ No |
+| [Install GParted (partitions)](#software_gparted) | ⬜ No |
+| [Install Okular (PDF viewer)](#software_okular) | ✅ Yes |
+| [Install ONLYOFFICE](#software_onlyoffice) | ⬜ No |
+| [Install XnView MP (image viewer)](#software_xnview_mp) | ✅ Yes |
 
 <a id="software_cd-dvd-burning"></a>
 
-### CD/DVD burning – Install K3b package via apt (CD/DVD burning)
+### Install K3b (CD/DVD burning)
 
 - **Preselected:** ⬜ No
 - **File:** [`software_cd-dvd-burning.feature.sh`](../features/software_cd-dvd-burning.feature.sh)
@@ -1072,7 +1094,7 @@ run_feature() {
 
 <a id="software_gparted"></a>
 
-### GParted – Install GParted package via apt
+### Install GParted (partitions)
 
 - **Preselected:** ⬜ No
 - **File:** [`software_gparted.feature.sh`](../features/software_gparted.feature.sh)
@@ -1092,7 +1114,7 @@ run_feature() {
 
 <a id="software_okular"></a>
 
-### Okular – Install Okular package via apt
+### Install Okular (PDF viewer)
 
 - **Preselected:** ✅ Yes
 - **File:** [`software_okular.feature.sh`](../features/software_okular.feature.sh)
@@ -1112,7 +1134,7 @@ run_feature() {
 
 <a id="software_onlyoffice"></a>
 
-### OnlyOffice – Install OnlyOffice package via flatpak
+### Install ONLYOFFICE
 
 - **Preselected:** ⬜ No
 - **File:** [`software_onlyoffice.feature.sh`](../features/software_onlyoffice.feature.sh)
@@ -1134,7 +1156,7 @@ run_feature() {
 
 <a id="software_xnview_mp"></a>
 
-### XnView MP – Install XnView MP via flatpak
+### Install XnView MP (image viewer)
 
 - **Preselected:** ✅ Yes
 - **File:** [`software_xnview_mp.feature.sh`](../features/software_xnview_mp.feature.sh)
@@ -1158,13 +1180,13 @@ run_feature() {
 
 ## Support
 
-| Feature | Short description | Preselected |
-|---|---|---|
-| [Desktop shortcuts](#desktop-shortcuts) | Create desktop shortcuts | ✅ Yes |
+| Feature | Preselected |
+|---|---|
+| [Create help shortcuts on the desktop](#desktop-shortcuts) | ✅ Yes |
 
 <a id="desktop-shortcuts"></a>
 
-### Desktop shortcuts – Create desktop shortcuts
+### Create help shortcuts on the desktop
 
 - **Preselected:** ✅ Yes
 - **File:** [`desktop-shortcuts.feature.sh`](../features/desktop-shortcuts.feature.sh)
@@ -1196,14 +1218,14 @@ run_feature() {
 
 ## Wallpaper
 
-| Feature | Short description | Preselected |
-|---|---|---|
-| [Mint Backgrounds](#mint-backgrounds) | Install Mint Backgrounds via apt | ⬜ No |
-| [mitmacherei Backgrounds](#mitmacherei-backgrounds) | Install mitmacherei Backgrounds | ✅ Yes |
+| Feature | Preselected |
+|---|---|
+| [Install all Linux Mint wallpapers](#mint-backgrounds) | ⬜ No |
+| [Install and set mitmacherei wallpapers](#mitmacherei-backgrounds) | ✅ Yes |
 
 <a id="mint-backgrounds"></a>
 
-### Mint Backgrounds – Install Mint Backgrounds via apt
+### Install all Linux Mint wallpapers
 
 - **Preselected:** ⬜ No
 - **In the GUI:** System Settings → Backgrounds
@@ -1224,7 +1246,7 @@ run_feature() {
 
 <a id="mitmacherei-backgrounds"></a>
 
-### mitmacherei Backgrounds – Install mitmacherei Backgrounds
+### Install and set mitmacherei wallpapers
 
 - **Preselected:** ✅ Yes
 - **In the GUI:** System Settings → Backgrounds → mitmacherei
