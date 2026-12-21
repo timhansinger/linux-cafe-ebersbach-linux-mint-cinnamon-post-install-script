@@ -7,6 +7,9 @@ FEATURE_DOC_EN="The printer icon in the panel only appears while something is be
 FEATURE_DOC_DE="Das Druckersymbol in der Leiste erscheint nur, während etwas gedruckt wird, statt immer sichtbar zu sein, sobald ein Drucker eingerichtet ist."
 FEATURE_GUI_EN="System Settings → Applets → Printers → Configure → Show printer icon → When printing"
 FEATURE_GUI_DE="Systemeinstellungen → Applets → Drucker → Einrichten → Druckersymbol anzeigen → Beim Drucken"
+FEATURE_SHOT_CMD="xlet-settings applet printers@cinnamon.org"
+FEATURE_SHOT_TARGET_EN="Show printer icon"
+FEATURE_SHOT_TARGET_DE="Druckersymbol anzeigen"
 
 run_feature() {
     CONFIG_DIR="${HOME}/.config/cinnamon/spices/printers@cinnamon.org/"

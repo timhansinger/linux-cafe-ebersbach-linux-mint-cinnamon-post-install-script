@@ -7,6 +7,11 @@ FEATURE_DOC_EN="With multiple monitors, Alt+Tab only shows the windows of the mo
 FEATURE_DOC_DE="Bei mehreren Bildschirmen zeigt Alt+Tab nur die Fenster des Bildschirms an, auf dem man gerade arbeitet."
 FEATURE_GUI_EN="System Settings → Windows → Alt-Tab → Show windows from current monitor"
 FEATURE_GUI_DE="Systemeinstellungen → Fenster → Alt-Tab → Fenster des aktuellen Bildschirms anzeigen"
+FEATURE_SHOT_CMD="cinnamon-settings windows"
+FEATURE_SHOT_STEPS_EN="Alt-Tab"
+FEATURE_SHOT_STEPS_DE="Alt-Tab"
+FEATURE_SHOT_TARGET_EN="Show windows from current monitor"
+FEATURE_SHOT_TARGET_DE="Fenster des aktuellen Bildschirms anzeigen"
 
 run_feature() {
     dconf write /org/cinnamon/alttab-switcher-show-current-monitor true

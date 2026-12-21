@@ -7,6 +7,9 @@ FEATURE_DOC_EN="Downloads the 'Temperature' applet (temperature@fevimu) from Cin
 FEATURE_DOC_DE="Lädt das Applet „Temperature“ (temperature@fevimu) von Cinnamon Spices herunter und fügt es auf der rechten Seite der Leiste hinzu. Es zeigt die CPU-Temperatur an."
 FEATURE_GUI_EN="System Settings → Applets → Download → Temperature → install, then + (Add to panel)"
 FEATURE_GUI_DE="Systemeinstellungen → Applets → Herunterladen → Temperature → installieren, dann + (Zur Leiste hinzufügen)"
+FEATURE_SHOT_CMD="cinnamon-settings applets"
+FEATURE_SHOT_TARGET_EN="Temperature"
+FEATURE_SHOT_TARGET_DE="Temperature"
 
 run_feature() {
     local applets_dir="$HOME/.local/share/cinnamon/applets"

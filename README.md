@@ -44,3 +44,23 @@ FEATURE_DOC_DE="Was die Funktion bewirkt, auf Deutsch"
 FEATURE_GUI_EN="System Settings → Windows → ..."
 FEATURE_GUI_DE="Systemeinstellungen → Fenster → ..."
 ```
+
+### Screenshots
+
+The docs can show a screenshot of each settings dialog with the changed option framed in red.
+They are created by `capture-screenshots.py`, which has to run inside a Linux Mint Cinnamon
+(X11) session, ideally on a test machine **after** `./run.sh`, so the new values are visible:
+
+```bash
+sudo apt-get install -y python3-pyatspi imagemagick
+./capture-screenshots.py            # all features, English + German
+./capture-screenshots.py --only settings_windows_increase-draggable-border-width --lang de
+./generate-docs.sh                  # embeds docs/screenshots/<lang>/<feature-id>.png
+```
+
+Which dialog to open and which option to frame is defined per feature with
+`FEATURE_SHOT_CMD`, `FEATURE_SHOT_PRE` (optional), `FEATURE_SHOT_STEPS_EN/DE` (labels to click
+first, separated by `|`), `FEATURE_SHOT_TARGET_EN/DE` and optionally `FEATURE_SHOT_SEARCH_EN/DE`
+(text typed into the dialog's search field first, for long lists). If the script cannot find an
+option, it saves an unmarked screenshot and lists it at the end; frame the option by hand
+(e.g. with Flameshot) and save it as `docs/screenshots/<lang>/<feature-id>.png`.

@@ -1,0 +1,4 @@
+# Un-highlighted fallback screenshots from capture-screenshots.py
+docs/screenshots/**/*.unmarked.png
+
+__pycache__/

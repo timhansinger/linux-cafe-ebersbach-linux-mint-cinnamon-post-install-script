@@ -7,6 +7,12 @@ FEATURE_DOC_EN="The Update Manager only shows a notification for important secur
 FEATURE_DOC_DE="Die Aktualisierungsverwaltung zeigt nur bei wichtigen Sicherheits- und Kernel-Aktualisierungen eine Benachrichtigung an, nicht bei jeder normalen Aktualisierung."
 FEATURE_GUI_EN="Update Manager → Edit → Preferences → Options → Notifications → Only show notifications for security and kernel updates"
 FEATURE_GUI_DE="Aktualisierungsverwaltung → Bearbeiten → Einstellungen → Optionen → Benachrichtigungen → Nur Benachrichtigungen für Sicherheits- und Kernel-Aktualisierungen anzeigen"
+FEATURE_SHOT_CMD="mintupdate"
+FEATURE_SHOT_PRE="pkill -f mintUpdate/mintUpdate.py"
+FEATURE_SHOT_STEPS_EN="Edit|Preferences|Options"
+FEATURE_SHOT_STEPS_DE="Bearbeiten|Einstellungen|Optionen"
+FEATURE_SHOT_TARGET_EN="Only show notifications for security and kernel updates"
+FEATURE_SHOT_TARGET_DE="Nur Benachrichtigungen für Sicherheits- und Kernel-Aktualisierungen anzeigen"
 
 run_feature() {
     dconf write /com/linuxmint/updates/tracker-security-only true

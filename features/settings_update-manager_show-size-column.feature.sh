@@ -7,6 +7,12 @@ FEATURE_DOC_EN="Shows an additional column with the download size of each update
 FEATURE_DOC_DE="Zeigt in der Aktualisierungsverwaltung eine zusätzliche Spalte mit der Downloadgröße jeder Aktualisierung an."
 FEATURE_GUI_EN="Update Manager → View → Visible Columns → Size"
 FEATURE_GUI_DE="Aktualisierungsverwaltung → Ansicht → Sichtbare Spalten → Größe"
+FEATURE_SHOT_CMD="mintupdate"
+FEATURE_SHOT_PRE="pkill -f mintUpdate/mintUpdate.py"
+FEATURE_SHOT_STEPS_EN="View|Visible Columns"
+FEATURE_SHOT_STEPS_DE="Ansicht|Sichtbare Spalten"
+FEATURE_SHOT_TARGET_EN="Size"
+FEATURE_SHOT_TARGET_DE="Größe"
 
 run_feature() {
     dconf write /com/linuxmint/updates/show-size-column true

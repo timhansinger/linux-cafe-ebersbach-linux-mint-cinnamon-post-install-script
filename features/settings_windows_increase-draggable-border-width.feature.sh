@@ -7,6 +7,11 @@ FEATURE_DOC_EN="Makes the invisible border around windows wider (13 pixels), so 
 FEATURE_DOC_DE="Macht den unsichtbaren Rand um Fenster breiter (13 Pixel), damit man den Fensterrand zum Ändern der Größe leichter mit der Maus greifen kann."
 FEATURE_GUI_EN="System Settings → Windows → Behavior → Moving and Resizing Windows → Draggable border width"
 FEATURE_GUI_DE="Systemeinstellungen → Fenster → Verhalten → Fenster bewegen und Größe ändern → Breite der ziehbaren Ränder"
+FEATURE_SHOT_CMD="cinnamon-settings windows"
+FEATURE_SHOT_STEPS_EN="Behavior"
+FEATURE_SHOT_STEPS_DE="Verhalten"
+FEATURE_SHOT_TARGET_EN="Draggable border width"
+FEATURE_SHOT_TARGET_DE="Breite der ziehbaren Ränder"
 
 run_feature() {
     local border_width=13

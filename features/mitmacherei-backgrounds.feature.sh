@@ -7,6 +7,9 @@ FEATURE_DOC_EN="Copies the mitmacherei wallpapers to /usr/share/backgrounds/mitm
 FEATURE_DOC_DE="Kopiert die mitmacherei-Hintergrundbilder nach /usr/share/backgrounds/mitmacherei, meldet sie als Hintergrundbild-Sammlung an und setzt mitmacherei11.jpg als aktuellen Schreibtischhintergrund."
 FEATURE_GUI_EN="System Settings → Backgrounds → mitmacherei"
 FEATURE_GUI_DE="Systemeinstellungen → Hintergrundbilder → mitmacherei"
+FEATURE_SHOT_CMD="cinnamon-settings backgrounds"
+FEATURE_SHOT_TARGET_EN="mitmacherei"
+FEATURE_SHOT_TARGET_DE="mitmacherei"
 
 run_feature() {
     local feature_dir

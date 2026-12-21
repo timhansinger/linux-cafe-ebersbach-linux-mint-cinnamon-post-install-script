@@ -320,6 +320,8 @@ run_feature() {
 
 **Was passiert:** Ändert das Aussehen des Fensterwechslers, der beim Drücken von Alt+Tab erscheint, auf „Bilderfluss (3D)“: Die offenen Fenster werden als große 3D-Vorschauen statt als kleine Symbole angezeigt.
 
+![Systemeinstellungen → Fenster → Alt-Tab → Stil des Alt-Tab-Umschalters → Bilderfluss (3D)](screenshots/de/settings_alttab-switcher_change-style-to-coverflow.png)
+
 <details>
 <summary>Ausgeführte Befehle</summary>
 
@@ -342,6 +344,8 @@ run_feature() {
 
 **Was passiert:** Alt+Tab zeigt auch Fenster an, die auf anderen Arbeitsflächen geöffnet sind, damit kein Fenster versehentlich auf einer Arbeitsfläche „verloren geht“.
 
+![Systemeinstellungen → Fenster → Alt-Tab → Fenster von allen Arbeitsflächen anzeigen](screenshots/de/settings_alttab-switcher_show-all-workspaces.png)
+
 <details>
 <summary>Ausgeführte Befehle</summary>
 
@@ -363,6 +367,8 @@ run_feature() {
 
 **Was passiert:** Bei mehreren Bildschirmen zeigt Alt+Tab nur die Fenster des Bildschirms an, auf dem man gerade arbeitet.
 
+![Systemeinstellungen → Fenster → Alt-Tab → Fenster des aktuellen Bildschirms anzeigen](screenshots/de/settings_alttab-switcher_show-current-monitor.png)
+
 <details>
 <summary>Ausgeführte Befehle</summary>
 
@@ -383,6 +389,8 @@ run_feature() {
 - **Datei:** [`settings_applets_calendar_use-custom-format.feature.sh`](../features/settings_applets_calendar_use-custom-format.feature.sh)
 
 **Was passiert:** Ändert die Uhr in der Leiste so, dass neben der Uhrzeit auch Wochentag und Datum angezeigt werden, im Format %a, %b %e, %H:%M (z. B. „Mo, Jan 1, 10:00“; die Namen richten sich nach der Systemsprache).
+
+![Rechtsklick auf die Uhr in der Leiste → Einrichten… → Bildschirm → Ein eigenes Datumsformat verwenden / Datumsformat](screenshots/de/settings_applets_calendar_use-custom-format.png)
 
 <details>
 <summary>Ausgeführte Befehle</summary>
@@ -408,6 +416,8 @@ run_feature() {
 
 **Was passiert:** Fügt das Papierkorb-Applet auf der rechten Seite der Leiste hinzu. Es zeigt an, ob sich Dateien im Papierkorb befinden, öffnet ihn per Klick und kann ihn per Rechtsklick leeren.
 
+![Systemeinstellungen → Applets → Papierkorb → + (Zur Leiste hinzufügen)](screenshots/de/settings_applets_enable-trash.png)
+
 <details>
 <summary>Ausgeführte Befehle</summary>
 
@@ -432,10 +442,12 @@ run_feature() {
 ### Applets – Menu - Disable symbolic icons for categories
 
 - **Vorausgewählt:** ✅ Ja
-- **In der Oberfläche:** Rechtsklick auf das Menü in der Leiste → Einrichten… → Erscheinungsbild → Optionen → Sinnbildliche Symbole für Kategorien verwenden (aus)
+- **In der Oberfläche:** Rechtsklick auf das Menü in der Leiste → Einrichten… → Erscheinungsbild → Optionen → Symbolische Symbole für Kategorien verwenden (aus)
 - **Datei:** [`settings_applets_menu_disable-symbolic-category-icons.feature.sh`](../features/settings_applets_menu_disable-symbolic-category-icons.feature.sh)
 
 **Was passiert:** Die Kategorien im Startmenü (Büro, Internet, Grafik, …) werden mit farbigen Symbolen statt mit einfarbigen Sinnbild-Symbolen angezeigt, wodurch sie leichter zu erkennen sind.
+
+![Rechtsklick auf das Menü in der Leiste → Einrichten… → Erscheinungsbild → Optionen → Symbolische Symbole für Kategorien verwenden (aus)](screenshots/de/settings_applets_menu_disable-symbolic-category-icons.png)
 
 <details>
 <summary>Ausgeführte Befehle</summary>
@@ -460,6 +472,8 @@ run_feature() {
 
 **Was passiert:** Entfernt den Eintrag „Schreibtisch“ aus den Orten in der Seitenleiste des Startmenüs, damit das Menü übersichtlich bleibt.
 
+![Rechtsklick auf das Menü in der Leiste → Einrichten… → Inhalt → Orte → Schreibtisch (aus)](screenshots/de/settings_applets_menu_hide-desktop.png)
+
 <details>
 <summary>Ausgeführte Befehle</summary>
 
@@ -482,6 +496,8 @@ run_feature() {
 - **Datei:** [`settings_applets_menu_hide-favorites.feature.sh`](../features/settings_applets_menu_hide-favorites.feature.sh)
 
 **Was passiert:** Entfernt die Kategorie „Favoriten“ aus dem Startmenü, damit das Menü übersichtlich bleibt.
+
+![Rechtsklick auf das Menü in der Leiste → Einrichten… → Inhalt → Inhalt → Favoriten (aus)](screenshots/de/settings_applets_menu_hide-favorites.png)
 
 <details>
 <summary>Ausgeführte Befehle</summary>
@@ -506,6 +522,8 @@ run_feature() {
 
 **Was passiert:** Entfernt den Eintrag „Persönlicher Ordner“ aus den Orten in der Seitenleiste des Startmenüs, damit das Menü übersichtlich bleibt.
 
+![Rechtsklick auf das Menü in der Leiste → Einrichten… → Inhalt → Orte → Persönlicher Ordner (aus)](screenshots/de/settings_applets_menu_hide-home.png)
+
 <details>
 <summary>Ausgeführte Befehle</summary>
 
@@ -528,6 +546,8 @@ run_feature() {
 - **Datei:** [`settings_applets_menu_hide-recents.feature.sh`](../features/settings_applets_menu_hide-recents.feature.sh)
 
 **Was passiert:** Entfernt die Kategorie „Kürzliche“ (zuletzt geöffnete Dateien) aus dem Startmenü, damit das Menü übersichtlich bleibt.
+
+![Rechtsklick auf das Menü in der Leiste → Einrichten… → Inhalt → Inhalt → Kürzliche (aus)](screenshots/de/settings_applets_menu_hide-recents.png)
 
 <details>
 <summary>Ausgeführte Befehle</summary>
@@ -552,6 +572,8 @@ run_feature() {
 
 **Was passiert:** Setzt die maximale Breite der Seitenleiste im Startmenü auf 500 Pixel, damit lange Einträge nicht abgeschnitten werden.
 
+![Rechtsklick auf das Menü in der Leiste → Einrichten… → Erscheinungsbild → Optionen → Maximale Seitenleistenbreite (px)](screenshots/de/settings_applets_menu_set-sidebar-max-width-to-500.png)
+
 <details>
 <summary>Ausgeführte Befehle</summary>
 
@@ -574,6 +596,8 @@ run_feature() {
 - **Datei:** [`settings_applets_printers_show-printer-icon-when-printing.feature.sh`](../features/settings_applets_printers_show-printer-icon-when-printing.feature.sh)
 
 **Was passiert:** Das Druckersymbol in der Leiste erscheint nur, während etwas gedruckt wird, statt immer sichtbar zu sein, sobald ein Drucker eingerichtet ist.
+
+![Systemeinstellungen → Applets → Drucker → Einrichten → Druckersymbol anzeigen → Beim Drucken](screenshots/de/settings_applets_printers_show-printer-icon-when-printing.png)
 
 <details>
 <summary>Ausgeführte Befehle</summary>
@@ -626,6 +650,8 @@ run_feature() {
 - **Datei:** [`settings_applets_temperature.feature.sh`](../features/settings_applets_temperature.feature.sh)
 
 **Was passiert:** Lädt das Applet „Temperature“ (temperature@fevimu) von Cinnamon Spices herunter und fügt es auf der rechten Seite der Leiste hinzu. Es zeigt die CPU-Temperatur an.
+
+![Systemeinstellungen → Applets → Herunterladen → Temperature → installieren, dann + (Zur Leiste hinzufügen)](screenshots/de/settings_applets_temperature.png)
 
 <details>
 <summary>Ausgeführte Befehle</summary>
@@ -693,6 +719,8 @@ run_feature() {
 
 **Was passiert:** Lädt die Erweiterung „Desktop Cube“ (DesktopCube@yare) von Cinnamon Spices herunter und aktiviert sie. Der Wechsel zwischen Arbeitsflächen wird dann als drehender 3D-Würfel dargestellt.
 
+![Systemeinstellungen → Erweiterungen → Herunterladen → Desktop Cube → installieren, dann +](screenshots/de/settings_extensions_desktop-cube.png)
+
 <details>
 <summary>Ausgeführte Befehle</summary>
 
@@ -735,6 +763,8 @@ run_feature() {
 
 **Was passiert:** Entfernt den Eintrag „Löschen“ (endgültig löschen ohne Papierkorb) aus dem Rechtsklick-Menü der Dateiverwaltung. Dateien können dann nur in den Papierkorb verschoben werden, sodass nichts versehentlich verloren geht.
 
+![Dateien (Nemo) → Bearbeiten → Einstellungen → Verhalten → Papierkorb → Einen Löschbefehl bereitstellen, der den Papierkorb umgeht (aus)](screenshots/de/settings_nemo_disable-delete-command-that-bypasses-trash.png)
+
 <details>
 <summary>Ausgeführte Befehle</summary>
 
@@ -755,6 +785,8 @@ run_feature() {
 - **Datei:** [`settings_nemo_hide-mounted-drives-on-desktop.feature.sh`](../features/settings_nemo_hide-mounted-drives-on-desktop.feature.sh)
 
 **Was passiert:** Eingehängte Laufwerke (USB-Sticks, externe Festplatten, andere Partitionen) werden nicht mehr als Symbole auf dem Schreibtisch angezeigt. In der Dateiverwaltung sind sie weiterhin erreichbar.
+
+![Systemeinstellungen → Schreibtisch → Schreibtischsymbole → Eingehängte Geräte (aus)](screenshots/de/settings_nemo_hide-mounted-drives-on-desktop.png)
 
 <details>
 <summary>Ausgeführte Befehle</summary>
@@ -890,6 +922,8 @@ run_feature() {
 
 **Was passiert:** Zeigt in der Werkzeugleiste der Dateiverwaltung einen Knopf „Neuer Ordner“, sodass Ordner mit einem Klick angelegt werden können.
 
+![Dateien (Nemo) → Bearbeiten → Einstellungen → Werkzeugleiste → Sichtbare Knöpfe → Neuer Ordner](screenshots/de/settings_nemo_show-new-folder-icon-in-toolbar.png)
+
 <details>
 <summary>Ausgeführte Befehle</summary>
 
@@ -953,6 +987,8 @@ run_feature() {
 
 **Was passiert:** Schaltet das Touchpad des Laptops automatisch ab, solange eine externe Maus angeschlossen ist, damit der Mauszeiger beim versehentlichen Berühren während des Tippens nicht springt.
 
+![Systemeinstellungen → Maus und Touchpad → Touchpad → Touchpad ist → Deaktiviert, wenn eine Maus angeschlossen ist](screenshots/de/settings_touchpad_disable-when-mouse-connected.png)
+
 <details>
 <summary>Ausgeführte Befehle</summary>
 
@@ -973,6 +1009,8 @@ run_feature() {
 - **Datei:** [`settings_update-manager_hide-tray-icon.feature.sh`](../features/settings_update-manager_hide-tray-icon.feature.sh)
 
 **Was passiert:** Das Symbol der Aktualisierungsverwaltung in der Leiste erscheint nur, wenn Aktualisierungen verfügbar sind (oder bei Fehlern), statt immer sichtbar zu sein.
+
+![Aktualisierungsverwaltung → Bearbeiten → Einstellungen → Optionen → Oberfläche → Das Systemleistensymbol nur anzeigen, wenn Aktualisierungen verfügbar sind oder im Falle eines Fehlers](screenshots/de/settings_update-manager_hide-tray-icon.png)
 
 <details>
 <summary>Ausgeführte Befehle</summary>
@@ -995,6 +1033,8 @@ run_feature() {
 
 **Was passiert:** Das Fenster der Aktualisierungsverwaltung wird nach dem Installieren der Aktualisierungen automatisch geschlossen.
 
+![Aktualisierungsverwaltung → Bearbeiten → Einstellungen → Optionen → Oberfläche → Nach dem Anwenden der Aktualisierungen die Aktualisierungsverwaltung verbergen](screenshots/de/settings_update-manager_hide-window-after-update.png)
+
 <details>
 <summary>Ausgeführte Befehle</summary>
 
@@ -1015,6 +1055,8 @@ run_feature() {
 - **Datei:** [`settings_update-manager_show-size-column.feature.sh`](../features/settings_update-manager_show-size-column.feature.sh)
 
 **Was passiert:** Zeigt in der Aktualisierungsverwaltung eine zusätzliche Spalte mit der Downloadgröße jeder Aktualisierung an.
+
+![Aktualisierungsverwaltung → Ansicht → Sichtbare Spalten → Größe](screenshots/de/settings_update-manager_show-size-column.png)
 
 <details>
 <summary>Ausgeführte Befehle</summary>
@@ -1037,6 +1079,8 @@ run_feature() {
 
 **Was passiert:** Die Aktualisierungsverwaltung zeigt nur bei wichtigen Sicherheits- und Kernel-Aktualisierungen eine Benachrichtigung an, nicht bei jeder normalen Aktualisierung.
 
+![Aktualisierungsverwaltung → Bearbeiten → Einstellungen → Optionen → Benachrichtigungen → Nur Benachrichtigungen für Sicherheits- und Kernel-Aktualisierungen anzeigen](screenshots/de/settings_update-manager_tracker-security-only.png)
+
 <details>
 <summary>Ausgeführte Befehle</summary>
 
@@ -1057,6 +1101,8 @@ run_feature() {
 - **Datei:** [`settings_windows_increase-draggable-border-width.feature.sh`](../features/settings_windows_increase-draggable-border-width.feature.sh)
 
 **Was passiert:** Macht den unsichtbaren Rand um Fenster breiter (13 Pixel), damit man den Fensterrand zum Ändern der Größe leichter mit der Maus greifen kann.
+
+![Systemeinstellungen → Fenster → Verhalten → Fenster bewegen und Größe ändern → Breite der ziehbaren Ränder](screenshots/de/settings_windows_increase-draggable-border-width.png)
 
 <details>
 <summary>Ausgeführte Befehle</summary>
@@ -1263,6 +1309,8 @@ run_feature() {
 - **Datei:** [`mitmacherei-backgrounds.feature.sh`](../features/mitmacherei-backgrounds.feature.sh)
 
 **Was passiert:** Kopiert die mitmacherei-Hintergrundbilder nach /usr/share/backgrounds/mitmacherei, meldet sie als Hintergrundbild-Sammlung an und setzt mitmacherei11.jpg als aktuellen Schreibtischhintergrund.
+
+![Systemeinstellungen → Hintergrundbilder → mitmacherei](screenshots/de/mitmacherei-backgrounds.png)
 
 <details>
 <summary>Ausgeführte Befehle</summary>

@@ -320,6 +320,8 @@ run_feature() {
 
 **What it does:** Changes the look of the window switcher that appears when pressing Alt+Tab to 'Coverflow (3D)': the open windows are shown as large 3D previews instead of small icons.
 
+![System Settings → Windows → Alt-Tab → Alt-Tab switcher style → Coverflow (3D)](screenshots/en/settings_alttab-switcher_change-style-to-coverflow.png)
+
 <details>
 <summary>Executed commands</summary>
 
@@ -342,6 +344,8 @@ run_feature() {
 
 **What it does:** Alt+Tab also shows windows that are open on other workspaces, so no window gets 'lost' on a workspace by accident.
 
+![System Settings → Windows → Alt-Tab → Show windows from all workspaces](screenshots/en/settings_alttab-switcher_show-all-workspaces.png)
+
 <details>
 <summary>Executed commands</summary>
 
@@ -363,6 +367,8 @@ run_feature() {
 
 **What it does:** With multiple monitors, Alt+Tab only shows the windows of the monitor you are currently working on.
 
+![System Settings → Windows → Alt-Tab → Show windows from current monitor](screenshots/en/settings_alttab-switcher_show-current-monitor.png)
+
 <details>
 <summary>Executed commands</summary>
 
@@ -383,6 +389,8 @@ run_feature() {
 - **File:** [`settings_applets_calendar_use-custom-format.feature.sh`](../features/settings_applets_calendar_use-custom-format.feature.sh)
 
 **What it does:** Changes the clock in the panel to show the weekday and date together with the time, using the format %a, %b %e, %H:%M (e.g. 'Mon, Jan 1, 10:00'; names follow the system language).
+
+![Right-click the clock in the panel → Configure… → Display → Use a custom date format / Date format](screenshots/en/settings_applets_calendar_use-custom-format.png)
 
 <details>
 <summary>Executed commands</summary>
@@ -407,6 +415,8 @@ run_feature() {
 - **File:** [`settings_applets_enable-trash.feature.sh`](../features/settings_applets_enable-trash.feature.sh)
 
 **What it does:** Adds the Trash applet to the right side of the panel. It shows whether the trash contains files, opens the trash with a click and can empty it via right-click.
+
+![System Settings → Applets → Trash → + (Add to panel)](screenshots/en/settings_applets_enable-trash.png)
 
 <details>
 <summary>Executed commands</summary>
@@ -437,6 +447,8 @@ run_feature() {
 
 **What it does:** The categories in the start menu (Office, Internet, Graphics, …) are shown with colored icons instead of monochrome symbolic icons, which makes them easier to recognize.
 
+![Right-click the Menu in the panel → Configure… → Appearance → Options → Use symbolic icons for categories (off)](screenshots/en/settings_applets_menu_disable-symbolic-category-icons.png)
+
 <details>
 <summary>Executed commands</summary>
 
@@ -459,6 +471,8 @@ run_feature() {
 - **File:** [`settings_applets_menu_hide-desktop.feature.sh`](../features/settings_applets_menu_hide-desktop.feature.sh)
 
 **What it does:** Removes the 'Desktop' entry from the places in the start menu sidebar to keep the menu simple.
+
+![Right-click the Menu in the panel → Configure… → Content → Places → Desktop (off)](screenshots/en/settings_applets_menu_hide-desktop.png)
 
 <details>
 <summary>Executed commands</summary>
@@ -483,6 +497,8 @@ run_feature() {
 
 **What it does:** Removes the 'Favorites' category from the start menu to keep the menu simple.
 
+![Right-click the Menu in the panel → Configure… → Content → Content → Favorites (off)](screenshots/en/settings_applets_menu_hide-favorites.png)
+
 <details>
 <summary>Executed commands</summary>
 
@@ -505,6 +521,8 @@ run_feature() {
 - **File:** [`settings_applets_menu_hide-home.feature.sh`](../features/settings_applets_menu_hide-home.feature.sh)
 
 **What it does:** Removes the 'Home' (home folder) entry from the places in the start menu sidebar to keep the menu simple.
+
+![Right-click the Menu in the panel → Configure… → Content → Places → Home (off)](screenshots/en/settings_applets_menu_hide-home.png)
 
 <details>
 <summary>Executed commands</summary>
@@ -529,6 +547,8 @@ run_feature() {
 
 **What it does:** Removes the 'Recents' category (recently opened files) from the start menu to keep the menu simple.
 
+![Right-click the Menu in the panel → Configure… → Content → Content → Recents (off)](screenshots/en/settings_applets_menu_hide-recents.png)
+
 <details>
 <summary>Executed commands</summary>
 
@@ -552,6 +572,8 @@ run_feature() {
 
 **What it does:** Sets the maximum width of the start menu sidebar to 500 pixels, so long entries are not cut off.
 
+![Right-click the Menu in the panel → Configure… → Appearance → Options → Maximum sidebar width (px)](screenshots/en/settings_applets_menu_set-sidebar-max-width-to-500.png)
+
 <details>
 <summary>Executed commands</summary>
 
@@ -574,6 +596,8 @@ run_feature() {
 - **File:** [`settings_applets_printers_show-printer-icon-when-printing.feature.sh`](../features/settings_applets_printers_show-printer-icon-when-printing.feature.sh)
 
 **What it does:** The printer icon in the panel only appears while something is being printed, instead of always being visible when a printer is set up.
+
+![System Settings → Applets → Printers → Configure → Show printer icon → When printing](screenshots/en/settings_applets_printers_show-printer-icon-when-printing.png)
 
 <details>
 <summary>Executed commands</summary>
@@ -626,6 +650,8 @@ run_feature() {
 - **File:** [`settings_applets_temperature.feature.sh`](../features/settings_applets_temperature.feature.sh)
 
 **What it does:** Downloads the 'Temperature' applet (temperature@fevimu) from Cinnamon Spices and adds it to the right side of the panel. It shows the CPU temperature.
+
+![System Settings → Applets → Download → Temperature → install, then + (Add to panel)](screenshots/en/settings_applets_temperature.png)
 
 <details>
 <summary>Executed commands</summary>
@@ -693,6 +719,8 @@ run_feature() {
 
 **What it does:** Downloads the 'Desktop Cube' extension (DesktopCube@yare) from Cinnamon Spices and enables it. Switching workspaces is then shown as a rotating 3D cube.
 
+![System Settings → Extensions → Download → Desktop Cube → install, then +](screenshots/en/settings_extensions_desktop-cube.png)
+
 <details>
 <summary>Executed commands</summary>
 
@@ -735,6 +763,8 @@ run_feature() {
 
 **What it does:** Removes the 'Delete' entry (delete permanently without trash) from the file manager's right-click menu. Files can then only be moved to the trash, so nothing gets lost by accident.
 
+![Files (Nemo) → Edit → Preferences → Behavior → Trash → Include a Delete command that bypasses Trash (off)](screenshots/en/settings_nemo_disable-delete-command-that-bypasses-trash.png)
+
 <details>
 <summary>Executed commands</summary>
 
@@ -755,6 +785,8 @@ run_feature() {
 - **File:** [`settings_nemo_hide-mounted-drives-on-desktop.feature.sh`](../features/settings_nemo_hide-mounted-drives-on-desktop.feature.sh)
 
 **What it does:** Mounted drives (USB sticks, external hard drives, other partitions) are no longer shown as icons on the desktop. They are still available in the file manager.
+
+![System Settings → Desktop → Desktop Icons → Mounted Drives (off)](screenshots/en/settings_nemo_hide-mounted-drives-on-desktop.png)
 
 <details>
 <summary>Executed commands</summary>
@@ -890,6 +922,8 @@ run_feature() {
 
 **What it does:** Shows a 'New folder' button in the file manager's toolbar, so creating folders works with a single click.
 
+![Files (Nemo) → Edit → Preferences → Toolbar → Visible Buttons → New folder](screenshots/en/settings_nemo_show-new-folder-icon-in-toolbar.png)
+
 <details>
 <summary>Executed commands</summary>
 
@@ -953,6 +987,8 @@ run_feature() {
 
 **What it does:** Turns the laptop touchpad off automatically while an external mouse is connected, so the cursor does not jump when touching the touchpad by accident while typing.
 
+![System Settings → Mouse and Touchpad → Touchpad → Touchpad is → Disabled when a mouse is attached](screenshots/en/settings_touchpad_disable-when-mouse-connected.png)
+
 <details>
 <summary>Executed commands</summary>
 
@@ -973,6 +1009,8 @@ run_feature() {
 - **File:** [`settings_update-manager_hide-tray-icon.feature.sh`](../features/settings_update-manager_hide-tray-icon.feature.sh)
 
 **What it does:** The Update Manager icon in the panel only appears when updates are available (or in case of errors), instead of always being visible.
+
+![Update Manager → Edit → Preferences → Options → Interface → Only show a tray icon when updates are available or in case of errors](screenshots/en/settings_update-manager_hide-tray-icon.png)
 
 <details>
 <summary>Executed commands</summary>
@@ -995,6 +1033,8 @@ run_feature() {
 
 **What it does:** The Update Manager window closes automatically after updates have been installed.
 
+![Update Manager → Edit → Preferences → Options → Interface → Hide the update manager after applying updates](screenshots/en/settings_update-manager_hide-window-after-update.png)
+
 <details>
 <summary>Executed commands</summary>
 
@@ -1015,6 +1055,8 @@ run_feature() {
 - **File:** [`settings_update-manager_show-size-column.feature.sh`](../features/settings_update-manager_show-size-column.feature.sh)
 
 **What it does:** Shows an additional column with the download size of each update in the Update Manager.
+
+![Update Manager → View → Visible Columns → Size](screenshots/en/settings_update-manager_show-size-column.png)
 
 <details>
 <summary>Executed commands</summary>
@@ -1037,6 +1079,8 @@ run_feature() {
 
 **What it does:** The Update Manager only shows a notification for important security and kernel updates, not for every normal update.
 
+![Update Manager → Edit → Preferences → Options → Notifications → Only show notifications for security and kernel updates](screenshots/en/settings_update-manager_tracker-security-only.png)
+
 <details>
 <summary>Executed commands</summary>
 
@@ -1057,6 +1101,8 @@ run_feature() {
 - **File:** [`settings_windows_increase-draggable-border-width.feature.sh`](../features/settings_windows_increase-draggable-border-width.feature.sh)
 
 **What it does:** Makes the invisible border around windows wider (13 pixels), so it is easier to grab the window edge with the mouse to resize it.
+
+![System Settings → Windows → Behavior → Moving and Resizing Windows → Draggable border width](screenshots/en/settings_windows_increase-draggable-border-width.png)
 
 <details>
 <summary>Executed commands</summary>
@@ -1263,6 +1309,8 @@ run_feature() {
 - **File:** [`mitmacherei-backgrounds.feature.sh`](../features/mitmacherei-backgrounds.feature.sh)
 
 **What it does:** Copies the mitmacherei wallpapers to /usr/share/backgrounds/mitmacherei, registers them as a wallpaper collection and sets mitmacherei11.jpg as the current desktop background.
+
+![System Settings → Backgrounds → mitmacherei](screenshots/en/mitmacherei-backgrounds.png)
 
 <details>
 <summary>Executed commands</summary>

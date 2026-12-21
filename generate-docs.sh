@@ -204,6 +204,10 @@ render() {
             [ -n "$gui" ] && printf -- '- **%s:** %s\n' "$t_gui" "$gui"
             printf -- '- **%s:** [`%s`](../%s)\n\n' "$t_file" "${rel_file##*/}" "$rel_file"
             printf '**%s:** %s\n\n' "$t_what" "${doc:-$t_missing}"
+            if [ -f "$DOCS_DIR/screenshots/$lang/${FEATURE_IDS[$i]}.png" ]; then
+                printf '![%s](screenshots/%s/%s.png)\n\n' \
+                    "$(table_cell "${gui:-$name}" | sed 's/[][]//g')" "$lang" "${FEATURE_IDS[$i]}"
+            fi
             printf '<details>\n<summary>%s</summary>\n\n```bash\n' "$t_commands"
             feature_source "${FEATURE_FILES[$i]}"
             printf '```\n\n</details>\n\n'

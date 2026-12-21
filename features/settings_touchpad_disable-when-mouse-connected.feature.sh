@@ -7,6 +7,11 @@ FEATURE_DOC_EN="Turns the laptop touchpad off automatically while an external mo
 FEATURE_DOC_DE="Schaltet das Touchpad des Laptops automatisch ab, solange eine externe Maus angeschlossen ist, damit der Mauszeiger beim versehentlichen Berühren während des Tippens nicht springt."
 FEATURE_GUI_EN="System Settings → Mouse and Touchpad → Touchpad → Touchpad is → Disabled when a mouse is attached"
 FEATURE_GUI_DE="Systemeinstellungen → Maus und Touchpad → Touchpad → Touchpad ist → Deaktiviert, wenn eine Maus angeschlossen ist"
+FEATURE_SHOT_CMD="cinnamon-settings mouse"
+FEATURE_SHOT_STEPS_EN="Touchpad"
+FEATURE_SHOT_STEPS_DE="Touchpad"
+FEATURE_SHOT_TARGET_EN="Touchpad is"
+FEATURE_SHOT_TARGET_DE="Touchpad ist"
 
 run_feature() {
     dconf write /org/cinnamon/desktop/peripherals/touchpad/send-events "'disabled-on-external-mouse'"

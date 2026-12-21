@@ -7,6 +7,11 @@ FEATURE_DOC_EN="Alt+Tab also shows windows that are open on other workspaces, so
 FEATURE_DOC_DE="Alt+Tab zeigt auch Fenster an, die auf anderen Arbeitsflächen geöffnet sind, damit kein Fenster versehentlich auf einer Arbeitsfläche „verloren geht“."
 FEATURE_GUI_EN="System Settings → Windows → Alt-Tab → Show windows from all workspaces"
 FEATURE_GUI_DE="Systemeinstellungen → Fenster → Alt-Tab → Fenster von allen Arbeitsflächen anzeigen"
+FEATURE_SHOT_CMD="cinnamon-settings windows"
+FEATURE_SHOT_STEPS_EN="Alt-Tab"
+FEATURE_SHOT_STEPS_DE="Alt-Tab"
+FEATURE_SHOT_TARGET_EN="Show windows from all workspaces"
+FEATURE_SHOT_TARGET_DE="Fenster von allen Arbeitsflächen anzeigen"
 
 run_feature() {
     dconf write /org/cinnamon/alttab-switcher-show-all-workspaces true
