@@ -163,7 +163,7 @@ run_feature() {
 | [Install FFmpeg (video formats)](#media_ffmpeg) | ✅ Yes |
 | [Install Video Downloader](#media_video-downloader) | ⬜ No |
 | [Install VLC media player](#media_vlc) | ✅ Yes |
-| [Install Cheese (webcam)](#media_webcam-software) | ⬜ No |
+| [Install Cheese (webcam)](#media_webcam-software) | ✅ Yes |
 
 <a id="media_ffmpeg"></a>
 
@@ -231,7 +231,7 @@ run_feature() {
 
 ### Install Cheese (webcam)
 
-- **Preselected:** ⬜ No
+- **Preselected:** ✅ Yes
 - **File:** [`media_webcam-software.feature.sh`](../features/media_webcam-software.feature.sh)
 
 **What it does:** Installs Cheese, a simple program to take photos and videos with the webcam. Useful to test whether the webcam works.
