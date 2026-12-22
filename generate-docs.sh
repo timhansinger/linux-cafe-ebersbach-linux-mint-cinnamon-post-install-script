@@ -138,7 +138,7 @@ category_de() {
         Settings) printf 'Einstellungen' ;;
         Media) printf 'Medien' ;;
         Fonts) printf 'Schriftarten' ;;
-        Printer) printf 'Drucker' ;;
+        Printer/Scanner) printf 'Drucker/Scanner' ;;
         Wallpaper) printf 'Hintergrundbilder' ;;
         *) printf '%s' "$1" ;;
     esac

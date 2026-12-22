@@ -241,7 +241,7 @@ code {
 .cat-browser   { --cat: #3b7dd8; }
 .cat-fonts     { --cat: #8a5cc2; }
 .cat-media     { --cat: #d9663b; }
-.cat-printer   { --cat: #5a6b7d; }
+.cat-printer-scanner { --cat: #5a6b7d; }
 .cat-settings  { --cat: #5f9134; }
 .cat-software  { --cat: #2a9d8f; }
 .cat-support   { --cat: #c2477a; }

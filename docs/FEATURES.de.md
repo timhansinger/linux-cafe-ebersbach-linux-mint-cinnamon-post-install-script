@@ -11,7 +11,7 @@ Diese Seite beschreibt alle Funktionen, die `run.sh` anbietet: was sie bewirken,
 - [Browser](#category-browser)
 - [Schriftarten](#category-fonts)
 - [Medien](#category-media)
-- [Drucker](#category-printer)
+- [Drucker/Scanner](#category-printer-scanner)
 - [Einstellungen](#category-settings)
 - [Software](#category-software)
 - [Support](#category-support)
@@ -247,13 +247,15 @@ run_feature() {
 
 </details>
 
-<a id="category-printer"></a>
+<a id="category-printer-scanner"></a>
 
-## Drucker
+## Drucker/Scanner
 
 | Funktion | Vorausgewählt |
 |---|---|
 | [HPLIP installieren (HP-Drucker und -Scanner)](#printer_hplip) | ⬜ Nein |
+| [NAPS2 installieren (Dokumente als PDF scannen)](#printer_naps2) | ⬜ Nein |
+| [XSane installieren (Scanner)](#printer_xsane) | ⬜ Nein |
 
 <a id="printer_hplip"></a>
 
@@ -270,6 +272,48 @@ run_feature() {
 ```bash
 run_feature() {
     sudo apt-get install -y hplip
+}
+```
+
+</details>
+
+<a id="printer_naps2"></a>
+
+### NAPS2 installieren (Dokumente als PDF scannen)
+
+- **Vorausgewählt:** ⬜ Nein
+- **Datei:** [`printer_naps2.feature.sh`](../features/printer_naps2.feature.sh)
+
+**Was passiert:** Installiert NAPS2 (Not Another PDF Scanner) von Flathub, ein einfaches Programm, um Dokumente zu scannen, die Seiten zu drehen und zu sortieren und als PDF oder Bild zu speichern. Es kann auch Text erkennen (OCR), sodass die PDF durchsuchbar wird.
+
+<details>
+<summary>Ausgeführte Befehle</summary>
+
+```bash
+run_feature() {
+    local remote="flathub"
+    local application="com.naps2.Naps2"
+    sudo flatpak install -y "$remote" "$application"
+}
+```
+
+</details>
+
+<a id="printer_xsane"></a>
+
+### XSane installieren (Scanner)
+
+- **Vorausgewählt:** ⬜ Nein
+- **Datei:** [`printer_xsane.feature.sh`](../features/printer_xsane.feature.sh)
+
+**Was passiert:** Installiert XSane, ein Scanprogramm mit vielen genauen Einstellungen (Auflösung, Farbkorrektur, Vorschaubereich, mehrseitige Scans und mehr). Praktisch, wenn die vorinstallierte Dokumentenerfassung zu wenige Möglichkeiten bietet.
+
+<details>
+<summary>Ausgeführte Befehle</summary>
+
+```bash
+run_feature() {
+    sudo apt-get install -y xsane
 }
 ```
 

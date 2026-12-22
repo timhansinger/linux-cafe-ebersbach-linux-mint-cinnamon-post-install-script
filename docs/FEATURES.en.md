@@ -11,7 +11,7 @@ This page describes every feature offered by `run.sh`: what it does, where the s
 - [Browser](#category-browser)
 - [Fonts](#category-fonts)
 - [Media](#category-media)
-- [Printer](#category-printer)
+- [Printer/Scanner](#category-printer-scanner)
 - [Settings](#category-settings)
 - [Software](#category-software)
 - [Support](#category-support)
@@ -247,13 +247,15 @@ run_feature() {
 
 </details>
 
-<a id="category-printer"></a>
+<a id="category-printer-scanner"></a>
 
-## Printer
+## Printer/Scanner
 
 | Feature | Preselected |
 |---|---|
 | [Install HPLIP (HP printers and scanners)](#printer_hplip) | ⬜ No |
+| [Install NAPS2 (scan documents to PDF)](#printer_naps2) | ⬜ No |
+| [Install XSane (scanner)](#printer_xsane) | ⬜ No |
 
 <a id="printer_hplip"></a>
 
@@ -270,6 +272,48 @@ run_feature() {
 ```bash
 run_feature() {
     sudo apt-get install -y hplip
+}
+```
+
+</details>
+
+<a id="printer_naps2"></a>
+
+### Install NAPS2 (scan documents to PDF)
+
+- **Preselected:** ⬜ No
+- **File:** [`printer_naps2.feature.sh`](../features/printer_naps2.feature.sh)
+
+**What it does:** Installs NAPS2 (Not Another PDF Scanner) from Flathub, a simple program to scan documents, rotate and sort the pages and save them as PDF or image. It can also recognize text (OCR), so the PDF becomes searchable.
+
+<details>
+<summary>Executed commands</summary>
+
+```bash
+run_feature() {
+    local remote="flathub"
+    local application="com.naps2.Naps2"
+    sudo flatpak install -y "$remote" "$application"
+}
+```
+
+</details>
+
+<a id="printer_xsane"></a>
+
+### Install XSane (scanner)
+
+- **Preselected:** ⬜ No
+- **File:** [`printer_xsane.feature.sh`](../features/printer_xsane.feature.sh)
+
+**What it does:** Installs XSane, a scanning program with many detailed settings (resolution, color correction, preview area, multi-page scans and more). Useful when the preinstalled Document Scanner offers too few options.
+
+<details>
+<summary>Executed commands</summary>
+
+```bash
+run_feature() {
+    sudo apt-get install -y xsane
 }
 ```
 
