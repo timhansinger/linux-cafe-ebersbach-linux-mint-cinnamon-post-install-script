@@ -13,7 +13,8 @@ Each feature that should get a screenshot defines these fields:
   FEATURE_SHOT_STEPS_EN   labels to click before the screenshot, separated by "|"
   FEATURE_SHOT_STEPS_DE   (tabs, pages, menu entries)
   FEATURE_SHOT_TARGET_EN  label of the option to highlight (several separated by "|")
-  FEATURE_SHOT_TARGET_DE
+  FEATURE_SHOT_TARGET_DE  (a label can also be one line of a multi-line label,
+                          e.g. the artist line of a wallpaper tile)
   FEATURE_SHOT_SEARCH_EN  optional text typed into the dialog's search field
   FEATURE_SHOT_SEARCH_DE  before looking for the target (for long lists)
 
@@ -98,6 +99,24 @@ def is_showing(acc):
         return False
 
 
+def is_visible(acc):
+    """Showing, or an icon-view item that is laid out on screen.
+
+    GtkIconView items added after the view's accessible was created keep
+    a stale "not showing" state until the view scrolls (e.g. wallpaper
+    tiles that load after switching the collection).
+    """
+    if is_showing(acc):
+        return True
+    try:
+        if acc.getRole() != pyatspi.ROLE_ICON:
+            return False
+    except Exception:
+        return False
+    ext = extents(acc)
+    return bool(ext and ext[2] > 0 and ext[3] > 0)
+
+
 def extents(acc):
     try:
         e = acc.queryComponent().getExtents(pyatspi.DESKTOP_COORDS)
@@ -124,22 +143,48 @@ def windows(app):
     return list(reversed(wins))
 
 
+# Items whose label is often only available as text content, not as name
+# (e.g. the wallpaper tiles in a GtkIconView)
+TEXT_ROLES = (pyatspi.ROLE_ICON, pyatspi.ROLE_TABLE_CELL, pyatspi.ROLE_LIST_ITEM)
+
+
+def label_of(acc):
+    """Accessible name, or for nameless items their text content."""
+    name = acc.name or ""
+    if name:
+        return name
+    try:
+        if acc.getRole() in TEXT_ROLES:
+            text = acc.queryText()
+            return text.getText(0, text.characterCount) or ""
+    except Exception:
+        pass
+    return ""
+
+
 def find(root, label, max_nodes=20000):
-    """Breadth-first search for a showing element whose name matches label."""
+    """Breadth-first search for a showing element whose label matches.
+
+    Priority: whole label equal > one line of a multi-line label equal
+    (e.g. wallpaper tiles "Name\\nArtist\\nSize") > label starts with it.
+    """
     want = norm(label)
-    exact, prefix = None, None
+    exact, line, prefix = None, None, None
     queue, seen = [root], 0
     while queue and seen < max_nodes:
         acc = queue.pop(0)
         seen += 1
         try:
-            name = norm(acc.name)
+            raw = label_of(acc)
+            name = norm(raw)
         except Exception:
             continue
-        if name and is_showing(acc):
+        if name and is_visible(acc):
             if name == want:
                 exact = acc
                 break
+            if line is None and "\n" in raw and want in (norm(l) for l in raw.splitlines()):
+                line = acc
             if prefix is None and name.startswith(want):
                 prefix = acc
         try:
@@ -149,7 +194,7 @@ def find(root, label, max_nodes=20000):
             queue.extend(c for c in acc if c is not None)
         except Exception:
             pass
-    return exact or prefix
+    return exact or line or prefix
 
 
 def find_in_app(app, label):
@@ -236,6 +281,29 @@ def wait_for(app, label, timeout):
         time.sleep(1)
 
 
+def dump(app, max_nodes=3000):
+    """Verbose only: print the visible elements of the app (to find the right label)."""
+    if not VERBOSE:
+        return
+    print("\n    --- visible elements (role | label) ---", end="")
+    stack, seen = [(app, 0)], 0   # depth-first, so the output reads like a tree
+    while stack and seen < max_nodes:
+        acc, depth = stack.pop()
+        seen += 1
+        try:
+            if acc is not app and not is_visible(acc):
+                continue
+            text = label_of(acc).replace("\n", " \\n ")
+            if text:
+                print(f"\n    {'  ' * min(depth, 10)}{acc.getRoleName()} | {text}", end="")
+            if acc.childCount > 500:
+                continue
+            stack.extend(reversed([(c, depth + 1) for c in acc if c is not None]))
+        except Exception:
+            pass
+    print("\n    ---", end="", flush=True)
+
+
 def find_entry(root, max_nodes=20000):
     """First showing, editable text field (search box)."""
     queue, seen = [root], 0
@@ -274,6 +342,13 @@ def click(acc, scale):
     log(f"'{acc.name}' role={role} actions={names}")
 
     if acc.getRole() in SELECT_ROLES:
+        # A real click: selecting via AT-SPI only moves the highlight in some
+        # apps (e.g. the Backgrounds sidebar), without loading the content.
+        ext = extents(acc)
+        if ext and ext[2] > 0 and ext[3] > 0 and is_showing(acc):
+            log("-> mouse click")
+            mouse_click(acc, scale)
+            return
         if select_item(acc):
             log("-> selected via parent")
             return
@@ -484,8 +559,10 @@ def capture(feature, lang, args):
             raise ShotError("no FEATURE_SHOT_TARGET set")
         found = []
         for target in targets:
-            acc = find_in_app(app, target)
+            # wait: some lists fill in late (e.g. wallpaper thumbnails)
+            acc = wait_for(app, target, args.timeout)
             if acc is None:
+                dump(app)
                 raise ShotError(f"target '{target}' not found")
             found.append((target, acc))
         # The window (and popup, if any) is taken from the first target

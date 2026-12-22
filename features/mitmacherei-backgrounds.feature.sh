@@ -10,8 +10,11 @@ FEATURE_DOC_DE="Kopiert die mitmacherei-Hintergrundbilder nach /usr/share/backgr
 FEATURE_GUI_EN="System Settings → Backgrounds → mitmacherei"
 FEATURE_GUI_DE="Systemeinstellungen → Hintergrundbilder → mitmacherei"
 FEATURE_SHOT_CMD="cinnamon-settings backgrounds"
-FEATURE_SHOT_TARGET_EN="mitmacherei"
-FEATURE_SHOT_TARGET_DE="mitmacherei"
+FEATURE_SHOT_STEPS_EN="Mitmacherei"
+FEATURE_SHOT_STEPS_DE="Mitmacherei"
+# Sidebar entry + the default wallpaper (mitmacherei11.jpg, see mitmacherei.xml)
+FEATURE_SHOT_TARGET_EN="Mitmacherei|Pinguin (11)"
+FEATURE_SHOT_TARGET_DE="Mitmacherei|Pinguin (11)"
 
 run_feature() {
     local feature_dir
