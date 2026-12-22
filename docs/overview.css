@@ -59,6 +59,11 @@ header.doc p.meta { font-size: 7pt; color: #6a717b; margin-top: 1mm; }
 header.doc p.meta .version { string-set: docversion content(); }
 header.doc p.meta a { color: #3b7dd8; text-decoration: none; }
 
+/* Keep the text in a column next to the logo (44.4mm wide + 6mm gap); without
+   it, a line below the logo's height (long German intro) runs under the logo. */
+header.doc h1,
+header.doc p { margin-right: 51mm; }
+
 .legend { font-size: 7.5pt; color: #444b55; margin-bottom: 1mm; }
 .legend .badge { margin-right: 1mm; }
 .legend span.item { margin-right: 5mm; }
