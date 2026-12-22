@@ -10,8 +10,8 @@ FEATURE_DOC_DE="Ändert die Uhr in der Leiste so, dass neben der Uhrzeit auch Wo
 FEATURE_GUI_EN="Right-click the clock in the panel → Configure… → Display → Use a custom date format / Date format"
 FEATURE_GUI_DE="Rechtsklick auf die Uhr in der Leiste → Einrichten… → Bildschirm → Ein eigenes Datumsformat verwenden / Datumsformat"
 FEATURE_SHOT_CMD="xlet-settings applet calendar@cinnamon.org"
-FEATURE_SHOT_TARGET_EN="Use a custom date format"
-FEATURE_SHOT_TARGET_DE="Ein eigenes Datumsformat verwenden"
+FEATURE_SHOT_TARGET_EN="Use a custom date format|Date format"
+FEATURE_SHOT_TARGET_DE="Ein eigenes Datumsformat verwenden|Datumsformat"
 
 run_feature() {
     CONFIG_DIR="${HOME}/.config/cinnamon/spices/calendar@cinnamon.org/"
