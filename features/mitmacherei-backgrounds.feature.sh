@@ -2,7 +2,16 @@ FEATURE_ID="mitmacherei-backgrounds"
 FEATURE_NAME="mitmacherei Backgrounds"
 FEATURE_CATEGORY="Wallpaper"
 FEATURE_DESC="Install mitmacherei Backgrounds"
+FEATURE_TITLE_EN="Install and set mitmacherei wallpapers"
+FEATURE_TITLE_DE="mitmacherei-Hintergrundbilder einrichten"
 FEATURE_DEFAULT="true"
+FEATURE_DOC_EN="Copies the mitmacherei wallpapers to /usr/share/backgrounds/mitmacherei, registers them as a wallpaper collection and sets mitmacherei11.jpg as the current desktop background."
+FEATURE_DOC_DE="Kopiert die mitmacherei-Hintergrundbilder nach /usr/share/backgrounds/mitmacherei, meldet sie als Hintergrundbild-Sammlung an und setzt mitmacherei11.jpg als aktuellen Schreibtischhintergrund."
+FEATURE_GUI_EN="System Settings → Backgrounds → mitmacherei"
+FEATURE_GUI_DE="Systemeinstellungen → Hintergrundbilder → mitmacherei"
+FEATURE_SHOT_CMD="cinnamon-settings backgrounds"
+FEATURE_SHOT_TARGET_EN="mitmacherei"
+FEATURE_SHOT_TARGET_DE="mitmacherei"
 
 run_feature() {
     local feature_dir
